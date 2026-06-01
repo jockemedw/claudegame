@@ -49,7 +49,7 @@ export const LEVELS = [
       },
       {
         id: 'l1-t2', type: 'must_know',
-        title: L('AI can be confidently wrong', 'AI kan ha fel — med självförtroende'),
+        title: L('AI can be confidently wrong', 'AI kan ha fel — helt självsäkert'),
         summary: L(
           "AI generates plausible-sounding text, not verified truth. It can deliver wrong facts, invented quotes and fake sources in the same confident voice it uses when it's right — so treat it as a sharp but fallible colleague and check anything that matters.",
           'AI genererar trovärdig text, inte verifierad sanning. Den kan leverera fel fakta, påhittade citat och falska källor med samma självsäkra röst som när den har rätt — så behandla den som en vass men felbar kollega och kontrollera allt som betyder något.'
