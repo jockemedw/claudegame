@@ -1554,9 +1554,10 @@ h1, h2, h3, h4, h5 {
   .spec-bar .roman { font-size: 12px; }
   .spec-cap { font-size: 10px; }
 
-  /* Status buttons wrap comfortably */
-  .status-row { gap: 6px !important; }
-  .status-btn { padding: 7px 13px !important; }
+  /* Status buttons: label on its own line so both bubbles share one row */
+  .status-row { gap: 8px !important; }
+  .status-row .label { flex: 0 0 100%; margin: 0 0 2px 0 !important; }
+  .status-btn { padding: 7px 13px !important; white-space: nowrap; }
 
   /* Demo sandbox — keep it compact so the eye doesn't wander */
   .sandbox-head { margin-bottom: 14px !important; }
