@@ -333,7 +333,7 @@ export const LEVELS = [
       {
         id: 'l2-t1', type: 'must_know',
         title: L('Give context before your question', 'Ge kontext före din fråga'),
-        summary: L('Background information dramatically improves answer quality.', 'Bakgrundsinformation förbättrar svarskvaliteten dramatiskt.'),
+        summary: L("A sentence or two of background — who you are, what you're trying to do, the constraints you're under — dramatically improves the answer. The AI can only tailor its reply to the context you've actually given it.", 'En mening eller två med bakgrund — vem du är, vad du försöker göra, vilka begränsningar du har — förbättrar svaret dramatiskt. AI:n kan bara skräddarsy sitt svar efter den kontext du faktiskt gett den.'),
         steps: [
           L('State who you are or your situation', 'Berätta vem du är eller din situation'),
           L('Then ask your question', 'Ställ sedan din fråga')
@@ -355,7 +355,7 @@ export const LEVELS = [
       {
         id: 'l2-t2', type: 'must_know',
         title: L('Specify the desired format', 'Specificera önskat format'),
-        summary: L('Tell AI whether you want a list, table, paragraph, or numbered steps.', 'Säg till AI om du vill ha en lista, tabell, prosa eller numrerade steg.'),
+        summary: L('Tell the AI the shape you want the answer in — a bullet list, a table, numbered steps, a single paragraph, even JSON. Naming the format up front saves you from reformatting the reply afterwards.', 'Säg till AI vilken form du vill ha svaret i — en punktlista, en tabell, numrerade steg, ett enda stycke, till och med JSON. Att ange formatet i förväg sparar dig från att formatera om svaret efteråt.'),
         steps: [
           L('State the format explicitly', 'Ange formatet explicit'),
           L('Examples: "as a bullet list", "in a table"', 'Exempel: "som punktlista", "i en tabell"')
@@ -369,45 +369,87 @@ export const LEVELS = [
       {
         id: 'l2-t3', type: 'must_know',
         title: L('Ask for shorter or longer responses', 'Be om kortare eller längre svar'),
-        summary: L('"Be brief", "in one sentence", or "give me the full picture" all work.', '"Var kortfattad", "i en mening", eller "ge mig hela bilden" fungerar.')
+        summary: L('You control the length. "In one sentence", "a tight paragraph", or "give me the full picture" all steer it — and you can ask for more detail or less at any point in the conversation.', 'Du styr längden. "I en mening", "ett stramt stycke" eller "ge mig hela bilden" styr alla — och du kan be om mer detalj eller mindre när som helst i samtalet.'),
+        steps: [
+          L('State the length you want, up front', 'Ange längden du vill ha, i förväg'),
+          L('Too long or too short? Ask for the opposite', 'För långt eller för kort? Be om motsatsen')
+        ],
+        demo: {
+          kind: 'before_after',
+          before: L('Explain photosynthesis', 'Förklara fotosyntesen'),
+          after: L('Explain photosynthesis in one sentence', 'Förklara fotosyntesen i en mening'),
+          responseBefore: L(
+            'Several dense paragraphs covering light-dependent reactions, the Calvin cycle, chlorophyll, stomata… thorough, but more than you asked for.',
+            'Flera täta stycken om ljusreaktioner, Calvincykeln, klorofyll, klyvöppningar… grundligt, men mer än du bad om.'
+          ),
+          responseAfter: L(
+            'Photosynthesis is how plants use sunlight to turn water and carbon dioxide into sugar for energy, releasing oxygen as a by-product.',
+            'Fotosyntes är hur växter använder solljus för att omvandla vatten och koldioxid till socker för energi, och släpper ut syre som biprodukt.'
+          )
+        }
       },
       {
         id: 'l2-t4', type: 'must_know',
         title: L('Iterate on the response', 'Iterera på svaret'),
-        summary: L('"Make it shorter", "use a more formal tone", "give me 3 alternatives" — all work mid-conversation.', '"Gör kortare", "använd en mer formell ton", "ge mig 3 alternativ" — fungerar mitt i samtalet.'),
+        summary: L("You don't have to accept the first answer. Reply with one specific change at a time — \"make it shorter\", \"more formal\", \"give me three options\" — and keep refining until it fits. The conversation is a workshop, not a vending machine.", 'Du behöver inte acceptera det första svaret. Svara med en specifik ändring i taget — "gör det kortare", "mer formellt", "ge mig tre alternativ" — och fortsätt förfina tills det passar. Samtalet är en verkstad, inte en varuautomat.'),
         steps: [
           L('Get an initial response', 'Få ett första svar'),
           L('Ask for one specific change', 'Be om en specifik ändring'),
           L('Repeat until satisfied', 'Upprepa tills du är nöjd')
-        ]
+        ],
+        demo: {
+          kind: 'choice',
+          q: L("The reply is good but too formal. What's the fastest fix?", 'Svaret är bra men för formellt. Vad är snabbaste lösningen?'),
+          options: [
+            { text: L('Start a new chat and rephrase the question', 'Börja ett nytt samtal och formulera om frågan'), correct: false },
+            { text: L('Reply in the same chat: "make it more casual"', 'Svara i samma samtal: "gör det mer ledigt"'), correct: true },
+            { text: L("Accept it — the tone can't be changed now", 'Acceptera det — tonen kan inte ändras nu'), correct: false }
+          ],
+          explanation: L(
+            'It already has the content and context — just ask for the one change. Iterating in the same chat is faster than starting over and re-explaining.',
+            'Den har redan innehållet och kontexten — be bara om den enda ändringen. Att iterera i samma samtal är snabbare än att börja om och förklara på nytt.'
+          )
+        }
       },
       {
         id: 'l2-t5', type: 'must_know',
         title: L('Upload files and images', 'Ladda upp filer och bilder'),
-        summary: L('Attach a PDF, spreadsheet, image, or document and AI can read and answer questions about it. What\'s supported — and the size limits — varies by tool and plan.', 'Bifoga PDF, kalkylark, bild eller dokument så kan AI läsa och svara på frågor om det. Vad som stöds — och storleksgränserna — varierar mellan verktyg och abonnemang.'),
+        summary: L("Attach a PDF, spreadsheet, image or document and the AI can read it and answer questions about its contents — summarise a report, pull figures from a table, describe a photo. What's supported, and the size limits, varies by tool and plan.", 'Bifoga PDF, kalkylark, bild eller dokument så kan AI läsa det och svara på frågor om innehållet — sammanfatta en rapport, plocka siffror ur en tabell, beskriva ett foto. Vad som stöds, och storleksgränserna, varierar mellan verktyg och abonnemang.'),
         steps: [
-          L('Click the attachment icon', 'Klicka på bilage-ikonen'),
-          L('Upload your file', 'Ladda upp din fil'),
+          L('Click the attachment icon and upload your file', 'Klicka på bilage-ikonen och ladda upp din fil'),
           L('Ask a specific question about its content', 'Ställ en specifik fråga om innehållet')
-        ]
+        ],
+        demo: {
+          kind: 'choice',
+          q: L('You attach a 30-page PDF contract. Which is a good ask?', 'Du bifogar ett 30-sidigt PDF-kontrakt. Vilken är en bra fråga?'),
+          options: [
+            { text: L('"Summarise the key obligations and any deadlines"', '"Sammanfatta de viktigaste skyldigheterna och eventuella deadlines"'), correct: true },
+            { text: L('"Sign this contract for me"', '"Signera det här kontraktet åt mig"'), correct: false },
+            { text: L('"Email it to the other party"', '"Mejla det till motparten"'), correct: false }
+          ],
+          explanation: L(
+            'AI can read and summarise the document or pull out details — but it can\'t take actions in the world like signing or sending. Ask it to analyse, then act yourself.',
+            'AI kan läsa och sammanfatta dokumentet eller plocka ut detaljer — men den kan inte utföra handlingar i världen som att signera eller skicka. Be den analysera, agera sedan själv.'
+          )
+        }
       },
       {
         id: 'l2-t6', type: 'must_know',
         title: L('Verify important claims', 'Verifiera viktiga påståenden'),
-        summary: L('AI can confidently cite incorrect stats or fake quotes. Verify high-stakes facts.', 'AI kan självsäkert citera fel statistik eller falska citat. Verifiera viktiga fakta.'),
+        summary: L("AI can cite incorrect statistics or invent quotes with total confidence. Before you rely on a fact — especially one you'll share with others — check it against a primary source.", 'AI kan citera felaktig statistik eller hitta på citat med full självsäkerhet. Innan du förlitar dig på en uppgift — särskilt en du ska dela med andra — kontrollera den mot en primärkälla.'),
         demo: {
           kind: 'reveal',
           q: L('What types of claims need verification?', 'Vilka påståenden behöver verifieras?'),
           a: L("Statistics, scientific studies, quotes from people, legal information, medical advice, recent news, and anything you'll share with others.", 'Statistik, vetenskapliga studier, citat från personer, juridisk information, medicinska råd, aktuella nyheter, och allt du ska dela med andra.')
         }
       },
-      { id: 'l2-t7', type: 'must_know', title: L('Specify your audience', 'Specificera målgrupp'), summary: L('"Explain to a non-technical manager" or "for teenagers" shapes everything.', '"Förklara för en icke-teknisk chef" eller "för tonåringar" formar allt.'), steps: [L('Name who the answer is for', 'Ange vem svaret är till för'), L('Watch how the depth and vocabulary shift', 'Se hur djup och ordval ändras')], demo: { kind: 'before_after', before: L('Explain APIs', 'Förklara API:er'), after: L('Explain APIs to a marketing manager with no technical background', 'Förklara API:er för en marknadschef utan teknisk bakgrund'), responseBefore: L('An API is an application programming interface exposing endpoints over HTTP for client-server communication via request/response payloads… (accurate, but jargon-heavy).', 'Ett API är ett application programming interface som exponerar endpoints över HTTP för klient-server-kommunikation via request/response… (korrekt, men full av jargong).'), responseAfter: L('Think of an API like a waiter. You (one app) tell the waiter your order, they carry it to the kitchen (another app) and bring back the result — and you never need to know how the kitchen works. It is how one piece of software orders things from another.', 'Tänk på ett API som en servitör. Du (en app) säger din beställning, servitören bär den till köket (en annan app) och kommer tillbaka med resultatet — du behöver aldrig veta hur köket fungerar. Så beställer en mjukvara saker av en annan.') } },
-      { id: 'l2-t8', type: 'nice_to_have', title: L('Ask for pros and cons', 'Be om för- och nackdelar'), summary: L('A pros/cons list forces balanced analysis instead of one-sided enthusiasm.', 'En för/nackdel-lista tvingar fram balanserad analys istället för ensidig entusiasm.') },
-      { id: 'l2-t9', type: 'nice_to_have', title: L('Request concrete examples', 'Be om konkreta exempel'), summary: L('Abstract explanations become clear with examples. Ask: "Can you give me a real-world example?"', 'Abstrakta förklaringar blir tydliga med exempel. Fråga: "Kan du ge ett verkligt exempel?"') },
-      { id: 'l2-t10', type: 'nice_to_have', title: L('Ask for step-by-step', 'Be om steg för steg'), summary: L('For any process, "give me step-by-step" turns vague guidance into a checklist.', 'För vilken process som helst, "steg för steg" gör vag vägledning till en checklista.') },
-      { id: 'l2-t11', type: 'nice_to_have', title: L('Share drafts, ask for feedback', 'Dela utkast, be om feedback'), summary: L('Paste your draft and ask: "What would make this stronger?"', 'Klistra in ditt utkast och fråga: "Vad skulle göra detta starkare?"') },
-      { id: 'l2-t12', type: 'nice_to_have', title: L('Ask for multiple options', 'Be om flera alternativ'), summary: L('"Give me 5 options" prevents you from anchoring on the first answer.', '"Ge mig 5 alternativ" hindrar dig från att fästa vid det första svaret.') },
-      { id: 'l2-t13', type: 'must_know', title: L('Specify tone', 'Specificera ton'), summary: L('Formal, casual, friendly, direct, empathetic, humorous — name the tone.', 'Formell, vardaglig, vänlig, direkt, empatisk, humoristisk — namnge tonen.'), steps: [L('Name the tone you want (e.g. "warm but direct")', 'Namnge tonen du vill ha (t.ex. "varm men rak")'), L('If it feels off, ask for a different tone and compare', 'Om det känns fel, be om en annan ton och jämför')] }
+      { id: 'l2-t7', type: 'must_know', title: L('Specify your audience', 'Specificera målgrupp'), summary: L('Telling the AI who the answer is for — "a non-technical manager", "a curious 12-year-old" — reshapes the vocabulary, depth and examples it reaches for. Same facts, a completely different explanation.', 'Att tala om för AI:n vem svaret är till för — "en icke-teknisk chef", "en nyfiken 12-åring" — formar om ordval, djup och exempel den tar till. Samma fakta, en helt annan förklaring.'), steps: [L('Name who the answer is for', 'Ange vem svaret är till för'), L('Watch how the depth and vocabulary shift', 'Se hur djup och ordval ändras')], demo: { kind: 'before_after', before: L('Explain APIs', 'Förklara API:er'), after: L('Explain APIs to a marketing manager with no technical background', 'Förklara API:er för en marknadschef utan teknisk bakgrund'), responseBefore: L('An API is an application programming interface exposing endpoints over HTTP for client-server communication via request/response payloads… (accurate, but jargon-heavy).', 'Ett API är ett application programming interface som exponerar endpoints över HTTP för klient-server-kommunikation via request/response… (korrekt, men full av jargong).'), responseAfter: L('Think of an API like a waiter. You (one app) tell the waiter your order, they carry it to the kitchen (another app) and bring back the result — and you never need to know how the kitchen works. It is how one piece of software orders things from another.', 'Tänk på ett API som en servitör. Du (en app) säger din beställning, servitören bär den till köket (en annan app) och kommer tillbaka med resultatet — du behöver aldrig veta hur köket fungerar. Så beställer en mjukvara saker av en annan.') } },
+      { id: 'l2-t8', type: 'nice_to_have', title: L('Ask for pros and cons', 'Be om för- och nackdelar'), summary: L("Asking for pros and cons forces balanced analysis instead of one-sided enthusiasm — and surfaces the trade-offs you'd otherwise discover the hard way.", 'Att be om för- och nackdelar tvingar fram balanserad analys istället för ensidig entusiasm — och lyfter fram avvägningarna du annars upptäcker den hårda vägen.'), demo: { kind: 'choice', q: L('You\'re weighing a big decision and want a balanced view. Best prompt?', 'Du väger ett stort beslut och vill ha en balanserad bild. Bästa prompten?'), options: [{ text: L('"Tell me this is a good idea"', '"Säg att det här är en bra idé"'), correct: false }, { text: L('"List the main pros and cons, then the single biggest risk"', '"Lista de viktigaste för- och nackdelarna, sedan den enskilt största risken"'), correct: true }, { text: L('"What should I do?"', '"Vad ska jag göra?"'), correct: false }], explanation: L('Asking for both sides plus the biggest risk forces the AI to weigh trade-offs rather than just cheer your idea on. You get a fuller picture to decide from.', 'Att be om båda sidor plus den största risken tvingar AI:n att väga avvägningar istället för att bara heja på din idé. Du får en fylligare bild att besluta utifrån.') } },
+      { id: 'l2-t9', type: 'nice_to_have', title: L('Request concrete examples', 'Be om konkreta exempel'), summary: L('Abstract explanations click into place with a concrete example. Add "give me a real-world example" and the idea stops being theory and starts being something you can picture.', 'Abstrakta förklaringar faller på plats med ett konkret exempel. Lägg till "ge mig ett verkligt exempel" så slutar idén vara teori och blir något du kan föreställa dig.'), demo: { kind: 'before_after', before: L('What is opportunity cost?', 'Vad är alternativkostnad?'), after: L('What is opportunity cost? Give me an everyday example.', 'Vad är alternativkostnad? Ge mig ett vardagligt exempel.'), responseBefore: L('Opportunity cost is the value of the next-best alternative forgone when a choice is made. (Correct, but abstract.)', 'Alternativkostnad är värdet av det näst bästa alternativet som man avstår från när ett val görs. (Korrekt, men abstrakt.)'), responseAfter: L('It\'s what you give up to get something. Spend Saturday working an extra shift for 1,000 kr, and the opportunity cost is the day at the beach you didn\'t get. The money has a hidden price: your time.', 'Det är vad du ger upp för att få något annat. Jobbar du ett extrapass på lördagen för 1 000 kr är alternativkostnaden stranddagen du missade. Pengarna har ett dolt pris: din tid.') } },
+      { id: 'l2-t10', type: 'nice_to_have', title: L('Ask for step-by-step', 'Be om steg för steg'), summary: L('For any process, "give me a numbered step-by-step" turns a vague overview into a checklist you can actually follow and tick off.', 'För vilken process som helst gör "ge mig en numrerad steg-för-steg" en vag översikt till en checklista du faktiskt kan följa och bocka av.'), demo: { kind: 'before_after', before: L('How do I start a podcast?', 'Hur startar jag en podd?'), after: L('How do I start a podcast? Give me a numbered step-by-step.', 'Hur startar jag en podd? Ge mig en numrerad steg-för-steg.'), responseBefore: L('A flowing paragraph about picking a topic, getting equipment and publishing — useful, but hard to act on or track.', 'Ett flödande stycke om att välja ämne, skaffa utrustning och publicera — nyttigt, men svårt att agera på eller följa upp.'), responseAfter: L('1. Pick a topic and format. 2. Choose a name. 3. Get a mic and a quiet room. 4. Record a pilot episode. 5. Edit it. 6. Pick a host (e.g. Acast). 7. Submit to Spotify/Apple. A list you can work through.', '1. Välj ämne och format. 2. Välj ett namn. 3. Skaffa mikrofon och ett tyst rum. 4. Spela in ett pilotavsnitt. 5. Redigera det. 6. Välj en host (t.ex. Acast). 7. Skicka in till Spotify/Apple. En lista du kan beta av.') } },
+      { id: 'l2-t11', type: 'nice_to_have', title: L('Share drafts, ask for feedback', 'Dela utkast, be om feedback'), summary: L('Paste a draft and ask for targeted feedback. "What are the three weakest parts?" gets you much further than "is this good?".', 'Klistra in ett utkast och be om riktad feedback. "Vilka är de tre svagaste delarna?" tar dig mycket längre än "är det här bra?".'), demo: { kind: 'reveal', q: L("Why ask for the weakest parts instead of \"is this good?\"", 'Varför fråga efter de svagaste delarna istället för "är det här bra?"'), a: L('"Is this good?" invites praise — AI tends to be agreeable and will often reassure you. Asking for the three weakest parts (or what a tough critic would attack) forces specific, actionable feedback you can actually use to improve.', '"Är det här bra?" bjuder in beröm — AI tenderar att vara medgörlig och vill ofta lugna dig. Att be om de tre svagaste delarna (eller vad en tuff kritiker skulle angripa) tvingar fram specifik, användbar feedback du faktiskt kan förbättra med.') } },
+      { id: 'l2-t12', type: 'nice_to_have', title: L('Ask for multiple options', 'Be om flera alternativ'), summary: L('Asking for several options stops you anchoring on the first idea. "Give me five different angles" widens the field before you commit to one.', 'Att be om flera alternativ hindrar dig från att fästa vid den första idén. "Ge mig fem olika vinklar" vidgar fältet innan du binder dig vid en.'), demo: { kind: 'choice', q: L('You want to explore, not commit to the first idea. Best prompt?', 'Du vill utforska, inte binda dig vid första idén. Bästa prompten?'), options: [{ text: L('"Give me five different approaches, then your pick"', '"Ge mig fem olika ansatser, sedan ditt val"'), correct: true }, { text: L('"What\'s the answer?"', '"Vad är svaret?"'), correct: false }, { text: L('"Is my idea good?"', '"Är min idé bra?"'), correct: false }], explanation: L('Asking for a spread of options first widens your thinking before you narrow down — and asking for the AI\'s pick gives you a starting point without anchoring on it.', 'Att först be om en bredd av alternativ vidgar tänkandet innan du smalnar av — och att be om AI:ns val ger en utgångspunkt utan att du fastnar i den.') } },
+      { id: 'l2-t13', type: 'must_know', title: L('Specify tone', 'Specificera ton'), summary: L('Naming the tone — formal, warm, direct, playful — changes how the very same content lands with a reader. State it up front, or ask for a different tone if the first take feels off.', 'Att namnge tonen — formell, varm, rak, lekfull — ändrar hur exakt samma innehåll landar hos en läsare. Ange den i förväg, eller be om en annan ton om första försöket känns fel.'), steps: [L('Name the tone you want (e.g. "warm but direct")', 'Namnge tonen du vill ha (t.ex. "varm men rak")'), L('If it feels off, ask for a different tone and compare', 'Om det känns fel, be om en annan ton och jämför')], demo: { kind: 'before_after', before: L('Write a reminder that the invoice is overdue', 'Skriv en påminnelse om att fakturan är försenad'), after: L('Write a reminder that the invoice is overdue — firm but friendly tone', 'Skriv en påminnelse om att fakturan är försenad — bestämd men vänlig ton'), responseBefore: L('"Your invoice is overdue. Please pay immediately." — correct, but blunt enough to bruise the relationship.', '"Er faktura är försenad. Betala omedelbart." — korrekt, men så trubbig att den kan skada relationen.'), responseAfter: L('"Hi — just a friendly reminder that invoice #123 was due last week. Could you arrange payment this week, or let me know if there\'s a snag? Thanks!" Same message, relationship intact.', '"Hej — bara en vänlig påminnelse om att faktura #123 förföll förra veckan. Kan du ordna betalning den här veckan, eller höra av dig om något krånglar? Tack!" Samma budskap, relationen intakt.') } }
     ]
   },
 
