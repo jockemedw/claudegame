@@ -25,17 +25,18 @@ export default function Sandbox({ demo, lang }) {
       // Fallback for demos without authored responses
       return <div className="sandbox-response empty">—</div>;
     }
+    if (phase === 'idle') {
+      // Keep it compact — no empty band before the user asks
+      return null;
+    }
     if (phase === 'revealed') {
       return <div className="sandbox-response">{text[lang]}</div>;
     }
-    if (phase === 'loading') {
-      return (
-        <div className="sandbox-response empty" aria-live="polite">
-          <span className="sandbox-spinner" aria-hidden="true" /> {S.asking[lang]}
-        </div>
-      );
-    }
-    return <div className="sandbox-response empty">—</div>;
+    return (
+      <div className="sandbox-response empty" aria-live="polite">
+        <span className="sandbox-spinner" aria-hidden="true" /> {S.asking[lang]}
+      </div>
+    );
   }
 
   return (
