@@ -834,6 +834,40 @@ h1, h2, h3, h4, h5 {
   color: var(--ink-3);
   line-height: 1.4;
 }
+/* The "Ask Claude" CTA — a clear, high-contrast button in both themes */
+.sandbox-ask {
+  background: var(--coral) !important;
+  color: #FAF9F5 !important;
+  border-color: var(--coral) !important;
+  font-size: 14px !important;
+  padding: 11px 22px !important;
+  border-radius: 999px !important;
+  box-shadow: 0 1px 2px rgba(26, 25, 21, 0.10), 0 4px 12px rgba(217, 119, 87, 0.22);
+}
+.sandbox-ask:hover:not(:disabled) {
+  background: var(--coral-deep) !important;
+  border-color: var(--coral-deep) !important;
+  transform: translateY(-1px);
+}
+.sandbox-ask:disabled { opacity: 0.85; box-shadow: none; }
+[data-theme="dark"] .sandbox-ask {
+  background: var(--coral) !important;
+  color: #1A1815 !important;
+  border-color: var(--coral) !important;
+}
+[data-theme="dark"] .sandbox-ask:hover:not(:disabled) {
+  background: var(--coral-deep) !important;
+  border-color: var(--coral-deep) !important;
+  color: #1A1815 !important;
+}
+.sandbox-spinner-on-fill {
+  border-color: rgba(250, 249, 245, 0.45);
+  border-top-color: #FAF9F5;
+}
+[data-theme="dark"] .sandbox-spinner-on-fill {
+  border-color: rgba(26, 24, 21, 0.35);
+  border-top-color: #1A1815;
+}
 .sandbox-spinner {
   display: inline-block;
   width: 12px;

@@ -73,11 +73,18 @@ export default function Sandbox({ demo, lang }) {
           ) : (
             <button
               type="button"
-              className="btn"
+              className="btn sandbox-ask"
               onClick={ask}
               disabled={phase === 'loading'}
             >
-              {phase === 'loading' ? S.asking[lang] : S.ask[lang]}
+              {phase === 'loading' ? (
+                <>
+                  <span className="sandbox-spinner sandbox-spinner-on-fill" aria-hidden="true" />
+                  {S.asking[lang]}
+                </>
+              ) : (
+                <>{S.ask[lang]} →</>
+              )}
             </button>
           )}
           {phase === 'idle' && (
