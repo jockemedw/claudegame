@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { STR } from '../data/levels';
 import Sandbox from './Sandbox';
 import Reveal from './Reveal';
+import Choice from './Choice';
 
 export default function TipNice({
   tip, idx, lang,
@@ -44,6 +45,9 @@ export default function TipNice({
           )}
           {tip.demo?.kind === 'code' && (
             <Reveal demo={tip.demo} lang={lang} isCode />
+          )}
+          {tip.demo?.kind === 'choice' && (
+            <Choice demo={tip.demo} lang={lang} />
           )}
           <div className="status-row" style={{ borderTop: '1px solid var(--line)', marginTop: tip.demo ? 14 : 0 }}>
             <span className="label">{S.status[lang]}</span>

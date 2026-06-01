@@ -24,14 +24,14 @@ export const LEVELS = [
     tips: [
       {
         id: 'l1-t1', type: 'must_know',
-        title: L('Ask in natural language', 'Fråga på naturligt språk'),
+        title: L('Ask in plain language', 'Fråga på vanligt språk'),
         summary: L(
-          "Write to AI like you'd write to a smart colleague — not keywords.",
-          'Skriv till AI som du skulle skriva till en smart kollega — inte som sökord.'
+          "Write to AI the way you'd ask a knowledgeable colleague — in full sentences, not search keywords. It responds to meaning, so the more naturally you phrase things, the more it has to work with.",
+          'Skriv till AI som du frågar en kunnig kollega — i hela meningar, inte sökord. Den svarar på betydelse, så ju mer naturligt du formulerar dig, desto mer har den att arbeta med.'
         ),
         steps: [
-          L('Write a full sentence instead of keywords', 'Skriv en hel mening istället för sökord'),
-          L('Notice how the answer improves', 'Lägg märke till hur svaret förbättras')
+          L('Swap your keywords for one full question', 'Byt dina sökord mot en hel fråga'),
+          L('Compare the answer to what a search box would give', 'Jämför svaret med vad en sökruta hade gett')
         ],
         demo: {
           kind: 'before_after',
@@ -49,33 +49,46 @@ export const LEVELS = [
       },
       {
         id: 'l1-t2', type: 'must_know',
-        title: L('AI can be wrong — always verify', 'AI kan ha fel — verifiera alltid'),
+        title: L('AI can be confidently wrong', 'AI kan ha fel — med självförtroende'),
         summary: L(
-          'AI states things confidently even when incorrect. Treat it like a smart but fallible colleague.',
-          'AI uttalar sig med självsäkerhet även när det är fel. Behandla det som en smart men felbar kollega.'
+          "AI generates plausible-sounding text, not verified truth. It can deliver wrong facts, invented quotes and fake sources in the same confident voice it uses when it's right — so treat it as a sharp but fallible colleague and check anything that matters.",
+          'AI genererar trovärdig text, inte verifierad sanning. Den kan leverera fel fakta, påhittade citat och falska källor med samma självsäkra röst som när den har rätt — så behandla den som en vass men felbar kollega och kontrollera allt som betyder något.'
         ),
         steps: [
-          L('Ask AI to explain its reasoning', 'Be AI förklara sitt resonemang'),
-          L('Cross-check factual claims with a reliable source', 'Kontrollera faktapåståenden mot en pålitlig källa')
-        ]
+          L('Ask it to explain its reasoning or cite a source', 'Be den förklara sitt resonemang eller ange en källa'),
+          L('Cross-check anything high-stakes against a trusted source', 'Dubbelkolla allt viktigt mot en pålitlig källa')
+        ],
+        demo: {
+          kind: 'choice',
+          q: L('You need a statistic for a report and AI gives you one. What should you do?', 'Du behöver en siffra till en rapport och AI ger dig en. Vad bör du göra?'),
+          options: [
+            { text: L('Use it — AI is trained on huge amounts of data', 'Använd den — AI är tränad på enorma mängder data'), correct: false },
+            { text: L('Verify it against a primary source before using it', 'Verifiera den mot en primärkälla innan du använder den'), correct: true },
+            { text: L("Use it — AI doesn't invent numbers", 'Använd den — AI hittar inte på siffror'), correct: false }
+          ],
+          explanation: L(
+            'AI can produce convincing but wrong figures and citations. For anything you will rely on or share, confirm it against a trustworthy source first.',
+            'AI kan producera övertygande men felaktiga siffror och källor. För allt du ska förlita dig på eller dela — bekräfta det mot en pålitlig källa först.'
+          )
+        }
       },
       {
         id: 'l1-t3', type: 'must_know',
         title: L('AI has a knowledge cutoff', 'AI har ett kunskapsstopp'),
         summary: L(
-          "AI was trained up to a certain date. It doesn't know recent events.",
-          'AI tränades fram till ett visst datum. Den känner inte till senaste händelser.'
+          'A model is trained on data up to a certain date and has no built-in knowledge of what happened after it. Recent events are a blind spot — unless the tool can search the web in real time.',
+          'En modell tränas på data fram till ett visst datum och har ingen inbyggd kunskap om vad som hänt därefter. Senaste händelser är en blind fläck — om inte verktyget kan söka på webben i realtid.'
         ),
         steps: [
-          L("Ask Claude when its knowledge cuts off", 'Fråga Claude när dess kunskap tar slut'),
-          L('For current events, use a web search tool', 'För aktuella händelser, använd en webbsökning')
+          L('Ask the model when its knowledge ends', 'Fråga modellen när dess kunskap tar slut'),
+          L('For anything recent, use a tool with web search', 'För något aktuellt, använd ett verktyg med webbsökning')
         ],
         demo: {
           kind: 'reveal',
-          q: L("What happens if you ask Claude about last week's news?", 'Vad händer om du frågar Claude om förra veckans nyheter?'),
+          q: L("What happens if you ask about last week's news?", 'Vad händer om du frågar om förra veckans nyheter?'),
           a: L(
-            "Claude will either say it doesn't know, make an educated guess, or — if it has web search — look it up. Always check the date on the information you receive.",
-            'Claude kommer antingen säga att den inte vet, gissa kvalificerat, eller — om den har webbsökning — slå upp det. Kontrollera alltid datumet på informationen du får.'
+            "It will either tell you it doesn't know, make an educated guess that may be wrong, or — if it has web search — look it up. Always check the date on anything time-sensitive it gives you.",
+            'Den säger antingen att den inte vet, gör en kvalificerad gissning som kan vara fel, eller — om den har webbsökning — slår upp det. Kontrollera alltid datumet på allt tidskänsligt den ger dig.'
           )
         }
       },
@@ -83,12 +96,12 @@ export const LEVELS = [
         id: 'l1-t4', type: 'must_know',
         title: L('One question at a time', 'En fråga åt gången'),
         summary: L(
-          'Asking several questions at once can lead to shallower answers — the AI tries to cover everything and rushes each part.',
-          'Att ställa flera frågor samtidigt kan ge ytligare svar — AI:n försöker täcka allt och stressar igenom varje del.'
+          'Stacking several questions into one message tends to spread the answer thin — the AI tries to cover everything and rushes each part. Lead with the one that matters most and follow up from there.',
+          'Att stapla flera frågor i ett meddelande gör ofta svaret tunt — AI:n försöker täcka allt och stressar igenom varje del. Led med den som betyder mest och följ upp därifrån.'
         ),
         steps: [
-          L('Pick your most important question', 'Välj din viktigaste fråga'),
-          L('Ask follow-ups after getting a good answer', 'Ställ följdfrågor efter ett bra svar')
+          L('Lead with your single most important question', 'Led med din enskilt viktigaste fråga'),
+          L('Save the rest for follow-ups', 'Spara resten till följdfrågor')
         ],
         demo: {
           kind: 'before_after',
@@ -106,18 +119,35 @@ export const LEVELS = [
       },
       {
         id: 'l1-t5', type: 'must_know',
-        title: L("AI doesn't know your context unless you share it", 'AI känner inte din kontext om du inte delar den'),
+        title: L('AI only knows what you tell it', 'AI vet bara det du berättar'),
         summary: L(
-          'AI starts every conversation knowing nothing about you. It only knows what you tell it.',
-          'AI börjar varje samtal utan att veta något om dig. Den vet bara det du berättar.'
-        )
+          "Every chat starts cold: the AI has no idea who you are, what you're working on, or what you've already tried. A sentence or two of relevant context is often the difference between a generic answer and a genuinely useful one.",
+          'Varje samtal börjar kallt: AI:n vet inte vem du är, vad du jobbar med eller vad du redan provat. En mening eller två med relevant kontext är ofta skillnaden mellan ett generiskt svar och ett verkligt användbart.'
+        ),
+        steps: [
+          L('Add a sentence on your situation before you ask', 'Lägg till en mening om din situation innan du frågar'),
+          L('Watch the answer get specific to you', 'Se svaret bli specifikt för dig')
+        ],
+        demo: {
+          kind: 'choice',
+          q: L('You ask "Is 45,000 a good salary?" and get a vague answer. Why?', 'Du frågar "Är 45 000 en bra lön?" och får ett vagt svar. Varför?'),
+          options: [
+            { text: L("It doesn't know your country, role or experience", 'Den vet inte ditt land, din roll eller din erfarenhet'), correct: true },
+            { text: L("It isn't allowed to talk about money", 'Den får inte prata om pengar'), correct: false },
+            { text: L('Salaries are impossible to estimate', 'Löner är omöjliga att uppskatta'), correct: false }
+          ],
+          explanation: L(
+            'Without your location, industry and seniority, "good" has nothing to anchor to. Add that context and the answer sharpens immediately.',
+            'Utan ort, bransch och senioritet har "bra" inget att förankras i. Lägg till den kontexten så skärps svaret direkt.'
+          )
+        }
       },
       {
         id: 'l1-t6', type: 'nice_to_have',
-        title: L('Ask for simple explanations', 'Be om enkla förklaringar'),
+        title: L('Ask for it simpler', 'Be om det enklare'),
         summary: L(
-          'Adding "explain simply" or "like I\'m 12" dramatically changes complexity.',
-          'Tillägget "förklara enkelt" eller "som jag är 12" ändrar svaret radikalt.'
+          'Adding "explain simply" or "like I\'m 12" changes the vocabulary, depth and analogies the AI reaches for. Same question, a completely different — and often clearer — answer.',
+          'Tillägget "förklara enkelt" eller "som jag är 12" ändrar ordval, djup och liknelser som AI:n tar till. Samma fråga, ett helt annat — och ofta tydligare — svar.'
         ),
         demo: {
           kind: 'before_after',
@@ -137,73 +167,150 @@ export const LEVELS = [
         id: 'l1-t7', type: 'must_know',
         title: L('Continue with follow-ups', 'Fortsätt med följdfrågor'),
         summary: L(
-          "You don't need a new chat for every question. The AI remembers what was said earlier in the same conversation, so build on it.",
-          'Du behöver inte starta ett nytt samtal för varje fråga. AI:n minns vad som sagts tidigare i samma samtal — bygg vidare på det.'
+          "You don't need a fresh chat for every question. Within one conversation the AI still remembers what was said, so you can refine, expand or change direction without re-explaining from scratch.",
+          'Du behöver inte ett nytt samtal för varje fråga. Inom ett samtal minns AI:n vad som sagts, så du kan förfina, utöka eller byta riktning utan att förklara om från början.'
         ),
         steps: [
           L('Get an answer, then ask a follow-up in the same chat', 'Få ett svar, ställ sedan en följdfråga i samma samtal'),
           L('Refer back: "expand on point 2" or "now give an example"', 'Hänvisa bakåt: "utveckla punkt 2" eller "ge ett exempel nu"')
-        ]
+        ],
+        demo: {
+          kind: 'reveal',
+          q: L('Why ask a follow-up instead of starting a new chat?', 'Varför ställa en följdfråga istället för att börja ett nytt samtal?'),
+          a: L(
+            'Within one conversation the AI still has everything said so far, so you can say "shorter", "give an example" or "now in Swedish" without re-explaining. Start a new chat and all of that context is gone.',
+            'Inom ett samtal har AI:n kvar allt som sagts, så du kan säga "kortare", "ge ett exempel" eller "nu på svenska" utan att förklara om. Börjar du ett nytt samtal är all den kontexten borta.'
+          )
+        }
       },
       {
         id: 'l1-t8', type: 'nice_to_have',
         title: L('Summarize long texts', 'Sammanfatta långa texter'),
         summary: L(
-          'Paste an article or email and ask for a summary.',
-          'Klistra in en artikel eller mejl och be om en sammanfattning.'
+          'Paste an article, thread or document and ask for the gist. Be specific about the shape you want — "three bullets", "one paragraph", "just the decisions" — and a wall of text becomes something you can scan in seconds.',
+          'Klistra in en artikel, tråd eller dokument och be om kärnan. Var specifik med formen du vill ha — "tre punkter", "ett stycke", "bara besluten" — så blir en textvägg något du skannar på sekunder.'
         ),
-        steps: [
-          L('Paste the text', 'Klistra in texten'),
-          L('Ask: "Summarize this in 3 bullet points"', 'Be: "Sammanfatta i 3 punkter"')
-        ]
+        demo: {
+          kind: 'before_after',
+          before: L('[pastes a long article] thoughts?', '[klistrar in en lång artikel] vad tänker du?'),
+          after: L('Summarize this in 3 bullet points, then one sentence on why it matters.', 'Sammanfatta detta i 3 punkter, sedan en mening om varför det spelar roll.'),
+          responseBefore: L(
+            'A long, meandering reply that retells the whole article — almost as much to read as the original.',
+            'Ett långt, svävande svar som återberättar hela artikeln — nästan lika mycket att läsa som originalet.'
+          ),
+          responseAfter: L(
+            "• The main claim, in one line\n• The key evidence behind it\n• What's still contested\nWhy it matters: it changes how you'd decide on X.",
+            '• Huvudpåståendet, på en rad\n• De viktigaste beläggen bakom\n• Vad som fortfarande är omtvistat\nVarför det spelar roll: det ändrar hur du skulle besluta om X.'
+          )
+        }
       },
       {
         id: 'l1-t9', type: 'must_know',
         title: L('Try different phrasings', 'Prova olika formuleringar'),
         summary: L(
-          "Rephrasing a question — even slightly — can produce a much better answer. If the first reply misses, that's a signal to ask differently.",
-          'Att formulera om en fråga — även lite — kan ge ett mycket bättre svar. Om första svaret missar är det en signal att fråga annorlunda.'
+          "If the first answer misses, that's information: it usually means the question was vague, not that the AI can't help. Rephrasing — adding a detail, changing the angle — often turns a generic reply into exactly what you needed.",
+          'Om första svaret missar är det information: det betyder oftast att frågan var vag, inte att AI:n inte kan hjälpa. Att formulera om — lägga till en detalj, byta vinkel — gör ofta ett generiskt svar till precis det du behövde.'
         ),
         steps: [
           L('Ask your question once', 'Ställ din fråga en gång'),
-          L('Rephrase it — add a word, change the angle — and compare', 'Formulera om den — lägg till ett ord, byt vinkel — och jämför')
-        ]
+          L('Rephrase it — add a detail, change the angle — and compare', 'Formulera om den — lägg till en detalj, byt vinkel — och jämför')
+        ],
+        demo: {
+          kind: 'before_after',
+          before: L('How do I get better at my job?', 'Hur blir jag bättre på mitt jobb?'),
+          after: L("I'm a junior UX designer, six months in. Which two habits would improve my work most this quarter?", 'Jag är junior UX-designer sedan sex månader. Vilka två vanor skulle förbättra mitt arbete mest detta kvartal?'),
+          responseBefore: L(
+            'Generic advice: communicate well, keep learning, ask for feedback. True for anyone, useful to no one in particular.',
+            'Generiska råd: kommunicera väl, fortsätt lära, be om feedback. Sant för vem som helst, användbart för ingen särskild.'
+          ),
+          responseAfter: L(
+            'Two concrete habits for a junior UX designer: 1) run a short design critique with a senior each week; 2) keep a decision log of why you chose each layout. Specific, because the question was.',
+            'Två konkreta vanor för en junior UX-designer: 1) kör en kort designkritik med en senior varje vecka; 2) för en beslutslogg över varför du valt varje layout. Specifikt, eftersom frågan var det.'
+          )
+        }
       },
       {
         id: 'l1-t10', type: 'nice_to_have',
-        title: L('Check your writing', 'Granska din text'),
+        title: L('Polish your writing', 'Putsa din text'),
         summary: L(
-          'Paste an email or message and ask for grammar, clarity, or tone feedback.',
-          'Klistra in ett mejl eller meddelande och be om feedback på grammatik, tydlighet eller ton.'
-        )
+          'Paste an email, message or paragraph and ask AI to improve clarity, fix the tone, or tighten it. Tell it the goal — "make this polite but firm", "cut it in half" — instead of just asking "is this okay?".',
+          'Klistra in ett mejl, meddelande eller stycke och be AI förbättra tydlighet, justera tonen eller strama åt. Berätta målet — "gör detta artigt men bestämt", "halvera det" — istället för att bara fråga "är det här okej?".'
+        ),
+        demo: {
+          kind: 'before_after',
+          before: L('Is this email ok? "hey i need the report asap thx"', 'Är det här mejlet ok? "hej jag behöver rapporten asap tack"'),
+          after: L('Rewrite this to be polite and professional, keep it short: "hey i need the report asap thx"', 'Skriv om detta artigt och professionellt, håll det kort: "hej jag behöver rapporten asap tack"'),
+          responseBefore: L(
+            '"Yes, it\'s fine." — technically an answer, but it hasn\'t improved anything.',
+            '"Ja, det är okej." — tekniskt ett svar, men det har inte förbättrat något.'
+          ),
+          responseAfter: L(
+            "Hi [Name], could you send the report by end of day? Happy to help if anything's blocking it. Thanks!",
+            'Hej [Namn], kan du skicka rapporten innan dagens slut? Säg till om något står i vägen. Tack!'
+          )
+        }
       },
       {
         id: 'l1-t11', type: 'nice_to_have',
         title: L('Use AI as a translator', 'Använd AI som översättare'),
         summary: L(
-          'AI translates between most language pairs — with strong accuracy for major languages, less so for rarer ones.',
-          'AI översätter mellan de flesta språkpar — med god träffsäkerhet för stora språk, sämre för ovanligare.'
-        )
+          'AI translates between most language pairs and can do far more than swap words — matching tone, adapting idioms and explaining nuance. Accuracy is strongest for major languages and weaker for rarer ones, so verify anything important.',
+          'AI översätter mellan de flesta språkpar och kan långt mer än att byta ord — matcha ton, anpassa idiom och förklara nyanser. Träffsäkerheten är bäst för stora språk och svagare för ovanligare, så verifiera allt viktigt.'
+        ),
+        demo: {
+          kind: 'reveal',
+          q: L('What can AI translation do beyond swapping words?', 'Vad kan AI-översättning göra utöver att byta ord?'),
+          a: L(
+            'It can match tone and formality, adapt idioms instead of translating them literally, and explain cultural nuance — for example, "make this formal for a Japanese client". Quality is strongest for widely spoken languages.',
+            'Den kan matcha ton och formalitet, anpassa idiom istället för att översätta dem ordagrant, och förklara kulturella nyanser — till exempel "gör detta formellt för en japansk kund". Kvaliteten är bäst för stora språk.'
+          )
+        }
       },
       {
         id: 'l1-t12', type: 'must_know',
         title: L('AI forgets between chats', 'AI glömmer mellan samtal'),
         summary: L(
-          'Each new chat starts fresh — it has no memory of earlier conversations. Re-share the context each time, unless the tool offers Projects or a memory feature.',
-          'Varje nytt samtal börjar från noll — det minns inga tidigare samtal. Dela kontexten på nytt varje gång, om verktyget inte erbjuder Projects eller en minnesfunktion.'
+          'Each new chat starts from zero — it has no memory of earlier conversations. Re-share the background it needs every time, unless the tool offers a Projects or memory feature that carries context for you.',
+          'Varje nytt samtal börjar från noll — det minns inga tidigare samtal. Dela bakgrunden det behöver varje gång, om inte verktyget har en Projects- eller minnesfunktion som bär kontexten åt dig.'
         ),
         steps: [
           L("Open a brand-new chat and notice it doesn't recall the last one", 'Öppna ett helt nytt samtal och märk att det inte minns det förra'),
-          L('Paste back the background it needs — or use a Project to keep it', 'Klistra in bakgrunden den behöver — eller använd en Project för att spara den')
-        ]
+          L('Paste back the background it needs — or use a Project to keep it', 'Klistra in bakgrunden det behöver — eller använd en Project för att spara den')
+        ],
+        demo: {
+          kind: 'choice',
+          q: L('You had a great chat yesterday. Today you open a new chat and ask a follow-up. What happens?', 'Du hade ett bra samtal igår. Idag öppnar du ett nytt samtal och ställer en följdfråga. Vad händer?'),
+          options: [
+            { text: L('It picks up right where you left off', 'Den fortsätter precis där ni slutade'), correct: false },
+            { text: L('It has no memory of yesterday — you need to re-share the context', 'Den minns inget av igår — du måste dela kontexten på nytt'), correct: true },
+            { text: L('It remembers only the last message', 'Den minns bara det sista meddelandet'), correct: false }
+          ],
+          explanation: L(
+            "Each chat is separate. Unless the tool has a memory or Projects feature, yesterday's conversation is gone — paste back whatever it needs to help.",
+            'Varje samtal är separat. Om inte verktyget har en minnes- eller Projects-funktion är gårdagens samtal borta — klistra in det den behöver för att hjälpa.'
+          )
+        }
       },
       {
         id: 'l1-t13', type: 'nice_to_have',
-        title: L('Ask yes/no when you need clarity', 'Fråga ja/nej för tydlighet'),
+        title: L('Ask yes/no when you need a verdict', 'Fråga ja/nej när du vill ha ett besked'),
         summary: L(
-          'Sometimes the best prompt is the simplest. "Is X true?" cuts through noise.',
-          'Ibland är den enklaste prompten bäst. "Är X sant?" skär igenom bruset.'
-        )
+          'Open-ended prompts invite essays. When you just want a decision, ask for a yes or no plus one reason — it forces a crisp, scannable answer instead of a hedge.',
+          'Öppna frågor bjuder in till uppsatser. När du bara vill ha ett besked, be om ett ja eller nej plus ett skäl — det tvingar fram ett skarpt, skannbart svar istället för en gardering.'
+        ),
+        demo: {
+          kind: 'choice',
+          q: L('You want a quick, definite answer. Which prompt gets it?', 'Du vill ha ett snabbt, tydligt svar. Vilken prompt ger det?'),
+          options: [
+            { text: L('"Tell me about remote work"', '"Berätta om distansarbete"'), correct: false },
+            { text: L('"Is remote work more productive? Yes or no, then one reason."', '"Är distansarbete mer produktivt? Ja eller nej, sedan ett skäl."'), correct: true },
+            { text: L('"What are all the pros and cons of remote work?"', '"Vilka är alla för- och nackdelar med distansarbete?"'), correct: false }
+          ],
+          explanation: L(
+            'Open-ended prompts invite long essays. Asking for a yes/no plus one reason forces a crisp answer when a verdict is what you actually need.',
+            'Öppna frågor bjuder in till långa uppsatser. Att be om ja/nej plus ett skäl tvingar fram ett skarpt svar när det är ett besked du faktiskt vill ha.'
+          )
+        }
       }
     ]
   },
@@ -525,6 +632,9 @@ export const STR = {
   ask: { en: 'Ask Claude', sv: 'Fråga Claude' },
   resetDemo: { en: 'Reset', sv: 'Återställ' },
   loadingClaude: { en: 'Loading…', sv: 'Laddar…' },
+  choiceCorrect: { en: 'Correct.', sv: 'Rätt.' },
+  choiceWrong: { en: 'Not quite.', sv: 'Inte riktigt.' },
+  choiceRetry: { en: 'Try again', sv: 'Försök igen' },
 };
 
 export function getLevel(id) {
