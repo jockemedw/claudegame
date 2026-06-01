@@ -1,9 +1,42 @@
+import { useState } from 'react';
 import { STR } from '../data/levels';
 
 export default function Sandbox({ demo, lang }) {
   const beforePrompt = demo.before[lang];
   const afterPrompt = demo.after[lang];
   const S = STR;
+
+  const hasResponses = Boolean(demo.responseBefore && demo.responseAfter);
+  // 'idle' | 'loading' | 'revealed'
+  const [phase, setPhase] = useState('idle');
+
+  function ask() {
+    if (phase === 'loading') return;
+    setPhase('loading');
+    setTimeout(() => setPhase('revealed'), 650);
+  }
+
+  function reset() {
+    setPhase('idle');
+  }
+
+  function cellResponse(text) {
+    if (!hasResponses) {
+      // Fallback for demos without authored responses
+      return <div className="sandbox-response empty">—</div>;
+    }
+    if (phase === 'revealed') {
+      return <div className="sandbox-response">{text[lang]}</div>;
+    }
+    if (phase === 'loading') {
+      return (
+        <div className="sandbox-response empty" aria-live="polite">
+          <span className="sandbox-spinner" aria-hidden="true" /> {S.asking[lang]}
+        </div>
+      );
+    }
+    return <div className="sandbox-response empty">—</div>;
+  }
 
   return (
     <div className="sandbox">
@@ -18,7 +51,7 @@ export default function Sandbox({ demo, lang }) {
             {S.before[lang]}
           </div>
           <div className="sandbox-prompt">{beforePrompt}</div>
-          <div className="sandbox-response empty">—</div>
+          {cellResponse(demo.responseBefore || { en: '', sv: '' })}
         </div>
         <div className="sandbox-cell after">
           <div className="cell-head">
@@ -26,9 +59,31 @@ export default function Sandbox({ demo, lang }) {
             {S.after[lang]}
           </div>
           <div className="sandbox-prompt">{afterPrompt}</div>
-          <div className="sandbox-response empty">{S.emptyResponse[lang]}</div>
+          {cellResponse(demo.responseAfter || { en: '', sv: '' })}
         </div>
       </div>
+
+      {hasResponses && (
+        <div className="sandbox-foot">
+          {phase === 'revealed' ? (
+            <button type="button" className="btn ghost" onClick={reset}>
+              {S.resetDemo[lang]}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn"
+              onClick={ask}
+              disabled={phase === 'loading'}
+            >
+              {phase === 'loading' ? S.asking[lang] : S.ask[lang]}
+            </button>
+          )}
+          {phase === 'idle' && (
+            <span className="sandbox-cta-hint">{S.emptyResponse[lang]}</span>
+          )}
+        </div>
+      )}
     </div>
   );
 }
