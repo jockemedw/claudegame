@@ -574,7 +574,7 @@ export const LEVELS = [
       {
         id: 'l5-t1', type: 'must_know',
         title: L('Call the Claude API programmatically', 'Kalla Claude:s API programmatiskt'),
-        summary: L('Everything in the UI can be automated via API. One HTTP call, JSON in, JSON out.', 'Allt i UI:t kan automatiseras via API:t. Ett HTTP-anrop, JSON in, JSON ut.'),
+        summary: L("Everything you can do in the chat UI you can do in code: one HTTP call, your prompt in, the model's response out. The API is where AI stops being a destination you visit and becomes a building block you compose.", 'Allt du kan göra i chatt-gränssnittet kan du göra i kod: ett HTTP-anrop, din prompt in, modellens svar ut. API:t är där AI slutar vara en plats du besöker och blir en byggsten du komponerar.'),
         steps: [
           L('Install the SDK: npm install @anthropic-ai/sdk', 'Installera SDK:t: npm install @anthropic-ai/sdk'),
           L('Get an API key from console.anthropic.com', 'Hämta API-nyckel från console.anthropic.com'),
@@ -593,17 +593,72 @@ const msg = await client.messages.create({
 console.log(msg.content[0].text);`
         }
       },
-      { id: 'l5-t2', type: 'must_know', title: L('Write effective system prompts', 'Skriv effektiva systempromptar'), summary: L("The system prompt defines AI's persistent persona, constraints, and instructions.", "Systemprompten definierar AI:s bestående persona, begränsningar och instruktioner.") },
-      { id: 'l5-t3', type: 'must_know', title: L('Tool use / function calling', 'Tool use / function calling'), summary: L('Give Claude tools to call. AI decides when to call them; you execute them.', 'Ge Claude verktyg att kalla. AI bestämmer när — du kör.') },
-      { id: 'l5-t4', type: 'must_know', title: L('Prompt chaining', 'Prompt chaining'), summary: L('The output of one API call becomes the input of the next.', 'Output från ett API-anrop blir input till nästa.') },
-      { id: 'l5-t5', type: 'must_know', title: L('RAG: connect AI to your documents', 'RAG: koppla AI till dina dokument'), summary: L('Retrieval-Augmented Generation lets AI answer questions on your own data.', 'Retrieval-Augmented Generation låter AI svara på frågor om dina egna data.') },
-      { id: 'l5-t6', type: 'nice_to_have', title: L('Streaming responses', 'Strömmande svar'), summary: L("Stream tokens as they're generated for a better UX in chat interfaces.", 'Strömma tokens vartefter de genereras för bättre UX i chattgränssnitt.') },
-      { id: 'l5-t7', type: 'nice_to_have', title: L('Structured output (JSON)', 'Strukturerad output (JSON)'), summary: L('Respond in JSON with a defined schema. Easy to process programmatically.', 'Svara i JSON med definierat schema. Lätt att processa programmatiskt.') },
-      { id: 'l5-t8', type: 'nice_to_have', title: L('Prompt caching for cost', 'Prompt caching för kostnad'), summary: L('Cache long system prompts or context to reduce cost and latency.', 'Cacha långa systempromptar eller kontext för att minska kostnad och latens.') },
-      { id: 'l5-t9', type: 'nice_to_have', title: L('Claude Code CLI', 'Claude Code CLI'), summary: L('An agentic coding assistant in your terminal. Reads your codebase, makes changes.', 'En agentisk kodassistent i terminalen. Läser kodbasen, gör ändringar.') },
-      { id: 'l5-t10', type: 'nice_to_have', title: L('Batch API for bulk processing', 'Batch-API för bulk'), summary: L('Process thousands of items asynchronously at 50% cost.', 'Processa tusentals enheter asynkront till halva kostnaden.') },
-      { id: 'l5-t11', type: 'nice_to_have', title: L('Multimodal API: images and PDFs', 'Multimodalt API: bilder och PDF:er'), summary: L('Pass images and PDFs directly in your API calls.', 'Skicka bilder och PDF:er direkt i API-anrop.') },
-      { id: 'l5-t12', type: 'nice_to_have', title: L('Build a simple chatbot', 'Bygg en enkel chatbot'), summary: L('A chatbot is just an API call that includes conversation history every request.', 'En chatbot är bara ett API-anrop som inkluderar samtalshistoriken varje anrop.') }
+      { id: 'l5-t2', type: 'must_know', title: L('Write effective system prompts', 'Skriv effektiva systempromptar'), summary: L("The system prompt is the standing brief the model reads before every message — its role, rules and output format. It's where you set persistent behaviour instead of repeating instructions in each turn.", 'Systemprompten är den stående briefen modellen läser före varje meddelande — dess roll, regler och format. Det är där du sätter bestående beteende istället för att upprepa instruktioner i varje tur.'), steps: [L('Put role, rules and output format in the system prompt', 'Lägg roll, regler och format i systemprompten'), L('Keep per-turn messages for the actual task', 'Spara meddelandena per tur för själva uppgiften')], demo: { kind: 'code', q: L('Setting a system prompt', 'Sätta en systemprompt'), a: `const msg = await client.messages.create({
+  model: "claude-sonnet-4-6",
+  max_tokens: 1024,
+  system: "You are a terse SQL tutor. Reply with a query first, then one line of explanation. Never apologise.",
+  messages: [{ role: "user", content: "Top 5 customers by revenue?" }],
+});` } },
+      { id: 'l5-t3', type: 'must_know', title: L('Tool use / function calling', 'Tool use / function calling'), summary: L('Tool use lets the model call functions you define — a search, a database, a calculator. You describe the tools; the model decides when to call one and with what arguments; your code runs it and feeds the result back.', 'Tool use låter modellen anropa funktioner du definierar — en sökning, en databas, en miniräknare. Du beskriver verktygen; modellen avgör när ett ska anropas och med vilka argument; din kod kör det och matar tillbaka resultatet.'), steps: [L('Describe each tool with a name and an input schema', 'Beskriv varje verktyg med ett namn och ett input-schema'), L('Run the call the model requests, return the result, let it continue', 'Kör anropet modellen begär, returnera resultatet, låt den fortsätta')], demo: { kind: 'code', q: L('Defining a tool Claude can call', 'Definiera ett verktyg Claude kan anropa'), a: `const msg = await client.messages.create({
+  model: "claude-sonnet-4-6",
+  max_tokens: 1024,
+  tools: [{
+    name: "get_weather",
+    description: "Get current weather for a city",
+    input_schema: {
+      type: "object",
+      properties: { city: { type: "string" } },
+      required: ["city"],
+    },
+  }],
+  messages: [{ role: "user", content: "What's the weather in Stockholm?" }],
+});
+// Claude returns a tool_use block -> you run get_weather() ->
+// send the result back as a tool_result so it can finish the answer.` } },
+      { id: 'l5-t4', type: 'must_know', title: L('Prompt chaining', 'Prompt chaining'), summary: L('In code, chaining means the output of one API call becomes the input to the next. Splitting a job into focused calls — extract, then transform, then format — is more reliable than asking one prompt to do everything at once.', 'I kod betyder kedjning att outputen från ett API-anrop blir input till nästa. Att dela upp ett jobb i fokuserade anrop — extrahera, sedan transformera, sedan formatera — är pålitligare än att be en prompt göra allt på en gång.'), demo: { kind: 'reveal', q: L('Why chain calls instead of one big prompt?', 'Varför kedja anrop istället för en stor prompt?'), a: L('Each call does one job well and you can validate its output before the next step runs. A pipeline like extract -> classify -> summarise -> format is far easier to debug, test and improve than a single mega-prompt trying to do all four at once.', 'Varje anrop gör ett jobb bra och du kan validera dess output innan nästa steg körs. En pipeline som extrahera -> klassificera -> sammanfatta -> formatera är mycket lättare att felsöka, testa och förbättra än en enda megaprompt som försöker göra alla fyra samtidigt.') } },
+      { id: 'l5-t5', type: 'must_know', title: L('RAG: connect AI to your documents', 'RAG: koppla AI till dina dokument'), summary: L('RAG (Retrieval-Augmented Generation) grounds answers in your own data: you search your documents for the relevant passages and paste them into the prompt, so the model answers from your content instead of its training.', 'RAG (Retrieval-Augmented Generation) förankrar svar i dina egna data: du söker i dina dokument efter relevanta avsnitt och klistrar in dem i prompten, så att modellen svarar utifrån ditt innehåll istället för sin träning.'), demo: { kind: 'reveal', q: L('How does RAG work, step by step?', 'Hur fungerar RAG, steg för steg?'), a: L('1) Split your documents into chunks and store them (often as embeddings in a vector database). 2) For a question, retrieve the most relevant chunks. 3) Put those chunks into the prompt as context. 4) The model answers from them — and you can cite the sources. That is how AI answers questions about data it was never trained on.', '1) Dela dina dokument i bitar och lagra dem (ofta som embeddings i en vektordatabas). 2) Hämta de mest relevanta bitarna för en fråga. 3) Lägg in bitarna i prompten som kontext. 4) Modellen svarar utifrån dem — och du kan ange källorna. Så svarar AI på frågor om data den aldrig tränats på.') } },
+      { id: 'l5-t6', type: 'nice_to_have', title: L('Streaming responses', 'Strömmande svar'), summary: L("Stream tokens as they're generated instead of waiting for the whole reply. It makes chat interfaces feel instant — text appears as the model writes it.", 'Strömma tokens vartefter de genereras istället för att vänta på hela svaret. Det får chattgränssnitt att kännas direkta — texten dyker upp medan modellen skriver.'), demo: { kind: 'code', q: L('Streaming a response token by token', 'Strömma ett svar token för token'), a: `const stream = client.messages.stream({
+  model: "claude-sonnet-4-6",
+  max_tokens: 1024,
+  messages: [{ role: "user", content: "Write a haiku about the sea" }],
+});
+stream.on("text", (text) => process.stdout.write(text));
+const final = await stream.finalMessage();` } },
+      { id: 'l5-t7', type: 'nice_to_have', title: L('Structured output (JSON)', 'Strukturerad output (JSON)'), summary: L('Need machine-readable output? Ask for JSON and prefill the assistant turn with an opening brace — the model continues in valid JSON your code can parse directly, no scraping required.', 'Behöver du maskinläsbar output? Be om JSON och förifyll assistentturen med en inledande klammer — modellen fortsätter i giltig JSON som din kod kan parsa direkt, utan skrapning.'), demo: { kind: 'code', q: L('Forcing JSON output with a prefill', 'Tvinga fram JSON med en förifyllning'), a: `const msg = await client.messages.create({
+  model: "claude-sonnet-4-6",
+  max_tokens: 512,
+  messages: [
+    { role: "user", content: "Extract the name and email as JSON: Hi, I'm Ada, ada@x.com" },
+    { role: "assistant", content: "{" }, // prefill forces a JSON reply
+  ],
+});
+const data = JSON.parse("{" + msg.content[0].text);` } },
+      { id: 'l5-t8', type: 'nice_to_have', title: L('Prompt caching for cost', 'Prompt caching för kostnad'), summary: L('Prompt caching stores a large, unchanging chunk of context — a long system prompt, a reference document — so repeated calls reuse it at a fraction of the cost and latency instead of reprocessing it every time.', 'Prompt caching lagrar en stor, oföränderlig bit kontext — en lång systemprompt, ett referensdokument — så att upprepade anrop återanvänder den till en bråkdel av kostnaden och latensen istället för att bearbeta om den varje gång.'), demo: { kind: 'choice', q: L('When does prompt caching save the most?', 'När sparar prompt caching mest?'), options: [{ text: L('When every request has completely different, short prompts', 'När varje anrop har helt olika, korta prompter'), correct: false }, { text: L('When many requests reuse the same large context (a long doc or system prompt)', 'När många anrop återanvänder samma stora kontext (ett långt dokument eller systemprompt)'), correct: true }, { text: L('When you only ever make a single request', 'När du bara gör ett enda anrop'), correct: false }], explanation: L('Caching pays off when a big chunk of the prompt stays constant across calls — the model reuses it cheaply instead of reprocessing it each time. Unique short prompts have nothing worth caching.', 'Caching lönar sig när en stor del av prompten är konstant mellan anrop — modellen återanvänder den billigt istället för att bearbeta om den varje gång. Unika korta prompter har inget värt att cacha.') } },
+      { id: 'l5-t9', type: 'nice_to_have', title: L('Claude Code CLI', 'Claude Code CLI'), summary: L('Claude Code is an agentic coding assistant that runs in your terminal: it reads your codebase, edits files across it, runs commands and tests, and can commit or open a PR — turning natural-language requests into working changes.', 'Claude Code är en agentisk kodassistent som körs i terminalen: den läser din kodbas, redigerar filer i den, kör kommandon och tester, och kan committa eller öppna en PR — och gör naturligt språk till fungerande ändringar.'), demo: { kind: 'reveal', q: L("What can Claude Code do that a chat window can't?", 'Vad kan Claude Code göra som ett chattfönster inte kan?'), a: L('It works directly in your project: reading many files for context, making coordinated edits across them, running tests and commands, and committing or opening a PR. Instead of copy-pasting snippets back and forth, you describe the change and it carries it out in the repo.', 'Den arbetar direkt i ditt projekt: läser många filer för kontext, gör samordnade ändringar tvärs över dem, kör tester och kommandon, och committar eller öppnar en PR. Istället för att klippa och klistra kodsnuttar fram och tillbaka beskriver du ändringen och den utför den i repot.') } },
+      { id: 'l5-t10', type: 'nice_to_have', title: L('Batch API for bulk processing', 'Batch-API för bulk'), summary: L('The Batch API processes large volumes asynchronously — submit thousands of requests at once and collect the results within hours, at roughly half the cost of real-time calls.', 'Batch-API:t bearbetar stora volymer asynkront — skicka tusentals anrop på en gång och hämta resultaten inom timmar, till ungefär halva kostnaden mot realtidsanrop.'), demo: { kind: 'choice', q: L('When is the Batch API the right choice?', 'När är Batch-API:t rätt val?'), options: [{ text: L('A live chatbot that needs instant replies', 'En live-chatbot som behöver direkta svar'), correct: false }, { text: L("Classifying 50,000 reviews overnight where latency doesn't matter", 'Klassificera 50 000 recensioner över natten där latens inte spelar roll'), correct: true }, { text: L('A single urgent question', 'En enda brådskande fråga'), correct: false }], explanation: L('Batch trades immediacy for roughly 50% lower cost. It is ideal for large, non-urgent jobs and the wrong tool for anything a user is waiting on in real time.', 'Batch byter direkthet mot ungefär 50 % lägre kostnad. Det är idealiskt för stora, icke-brådskande jobb och fel verktyg för något en användare väntar på i realtid.') } },
+      { id: 'l5-t11', type: 'must_know', title: L('Multimodal API: images and PDFs', 'Multimodalt API: bilder och PDF:er'), summary: L('Claude takes images and PDFs directly in the API, not just text. Pass a photo, a scanned form or a chart alongside your question and it reasons over the visual content — OCR, layout and all.', 'Claude tar bilder och PDF:er direkt i API:t, inte bara text. Skicka ett foto, ett skannat formulär eller ett diagram tillsammans med din fråga så resonerar den kring det visuella innehållet — OCR, layout och allt.'), steps: [L('Send content as an array of text + image/document blocks', 'Skicka content som en array av text + bild/dokument-block'), L('Ask a specific question about the visual', 'Ställ en specifik fråga om det visuella')], demo: { kind: 'code', q: L('Sending an image in an API call', 'Skicka en bild i ett API-anrop'), a: `const msg = await client.messages.create({
+  model: "claude-sonnet-4-6",
+  max_tokens: 1024,
+  messages: [{
+    role: "user",
+    content: [
+      { type: "image", source: { type: "base64", media_type: "image/jpeg", data: imgBase64 } },
+      { type: "text", text: "What's on this receipt? List the items and the total." },
+    ],
+  }],
+});` } },
+      { id: 'l5-t12', type: 'nice_to_have', title: L('Build a simple chatbot', 'Bygg en enkel chatbot'), summary: L("A chatbot is just an API call that resends the conversation each turn. Keep an array of messages, append the user's text and the model's reply, and send the whole array every time — that array is the bot's memory.", 'En chatbot är bara ett API-anrop som skickar om samtalet varje tur. Håll en array av meddelanden, lägg till användarens text och modellens svar, och skicka hela arrayen varje gång — den arrayen är botens minne.'), demo: { kind: 'code', q: L('A chatbot is just message history + an API call', 'En chatbot är bara meddelandehistorik + ett API-anrop'), a: `const history = [];
+async function send(userText) {
+  history.push({ role: "user", content: userText });
+  const msg = await client.messages.create({
+    model: "claude-sonnet-4-6",
+    max_tokens: 1024,
+    messages: history,
+  });
+  const reply = msg.content[0].text;
+  history.push({ role: "assistant", content: reply });
+  return reply;
+}` } }
     ]
   },
 
