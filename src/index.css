@@ -801,7 +801,7 @@ h1, h2, h3, h4, h5 {
   padding: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
-  min-height: 60px;
+  min-height: 0;
   flex: 1;
   white-space: pre-wrap;
   text-wrap: pretty;
@@ -1471,12 +1471,12 @@ h1, h2, h3, h4, h5 {
   .journey-card ul { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .sandbox-grid { grid-template-columns: 1fr; gap: 28px; }
+  .sandbox-grid { grid-template-columns: 1fr; gap: 18px; }
   .sandbox-cell + .sandbox-cell {
     padding-left: 0 !important;
     border-left: none !important;
     border-top: 1px solid var(--line) !important;
-    padding-top: 28px !important;
+    padding-top: 18px !important;
   }
 }
 @media (max-width: 900px) {
@@ -1493,12 +1493,12 @@ h1, h2, h3, h4, h5 {
     margin-top: 20px !important;
   }
   .tip-detail { grid-column: 2 !important; }
-  .sandbox-grid { grid-template-columns: 1fr; gap: 28px; }
+  .sandbox-grid { grid-template-columns: 1fr; gap: 18px; }
   .sandbox-cell + .sandbox-cell {
     padding-left: 0 !important;
     border-left: none !important;
     border-top: 1px solid var(--line) !important;
-    padding-top: 28px !important;
+    padding-top: 18px !important;
   }
 }
 
@@ -1557,6 +1557,14 @@ h1, h2, h3, h4, h5 {
   /* Status buttons wrap comfortably */
   .status-row { gap: 6px !important; }
   .status-btn { padding: 7px 13px !important; }
+
+  /* Demo sandbox — keep it compact so the eye doesn't wander */
+  .sandbox-head { margin-bottom: 14px !important; }
+  .sandbox-cell { gap: 10px !important; }
+  .sandbox-prompt { padding: 11px 13px !important; font-size: 13px !important; }
+  .sandbox-response { font-size: 15px !important; }
+  .sandbox-foot { margin-top: 16px !important; padding-top: 14px !important; gap: 10px; }
+  .sandbox-cta-hint { font-size: 13px; }
 
   /* Smaller floating Clawd so it doesn't crowd content */
   .clawd-float { bottom: 16px; right: 16px; }
