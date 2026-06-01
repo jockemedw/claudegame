@@ -31,21 +31,7 @@ export default function Rail({ currentLevel, onPick, lang, progressFor }) {
           );
         })}
       </div>
-      <div className="rail-tiers">
-        {[
-          { label: STR.tierBeginner[lang], range: [1, 2] },
-          { label: STR.tierIntermediate[lang], range: [3, 4] },
-          { label: STR.tierAdvanced[lang], range: [5, 6] },
-        ].map((tier, i) => {
-          const active = currentLevel != null && currentLevel >= tier.range[0] && currentLevel <= tier.range[1];
-          return (
-            <div key={i} className={`rail-tier${active ? ' active' : ''}`}>
-              <span className="rail-tier-label">{tier.label}</span>
-              {active && <span className="rail-tier-marker" />}
-            </div>
-          );
-        })}
-      </div>
     </div>
   );
 }
+
