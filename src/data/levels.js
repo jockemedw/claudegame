@@ -83,8 +83,8 @@ export const LEVELS = [
         id: 'l1-t4', type: 'must_know',
         title: L('One question at a time', 'En fråga åt gången'),
         summary: L(
-          'Asking multiple questions at once leads to shallow answers on each.',
-          'Att ställa flera frågor samtidigt ger ytliga svar på varje.'
+          'Asking several questions at once can lead to shallower answers — the AI tries to cover everything and rushes each part.',
+          'Att ställa flera frågor samtidigt kan ge ytligare svar — AI:n försöker täcka allt och stressar igenom varje del.'
         ),
         steps: [
           L('Pick your most important question', 'Välj din viktigaste fråga'),
@@ -134,12 +134,16 @@ export const LEVELS = [
         }
       },
       {
-        id: 'l1-t7', type: 'nice_to_have',
+        id: 'l1-t7', type: 'must_know',
         title: L('Continue with follow-ups', 'Fortsätt med följdfrågor'),
         summary: L(
-          "You don't need a new chat for every question. Build on previous answers.",
-          'Du behöver inte starta ett nytt samtal för varje fråga. Bygg vidare på tidigare svar.'
-        )
+          "You don't need a new chat for every question. The AI remembers what was said earlier in the same conversation, so build on it.",
+          'Du behöver inte starta ett nytt samtal för varje fråga. AI:n minns vad som sagts tidigare i samma samtal — bygg vidare på det.'
+        ),
+        steps: [
+          L('Get an answer, then ask a follow-up in the same chat', 'Få ett svar, ställ sedan en följdfråga i samma samtal'),
+          L('Refer back: "expand on point 2" or "now give an example"', 'Hänvisa bakåt: "utveckla punkt 2" eller "ge ett exempel nu"')
+        ]
       },
       {
         id: 'l1-t8', type: 'nice_to_have',
@@ -154,12 +158,16 @@ export const LEVELS = [
         ]
       },
       {
-        id: 'l1-t9', type: 'nice_to_have',
+        id: 'l1-t9', type: 'must_know',
         title: L('Try different phrasings', 'Prova olika formuleringar'),
         summary: L(
-          'Rephrasing a question — even slightly — can produce a much better answer.',
-          'Att formulera om en fråga — även lite — kan ge ett mycket bättre svar.'
-        )
+          "Rephrasing a question — even slightly — can produce a much better answer. If the first reply misses, that's a signal to ask differently.",
+          'Att formulera om en fråga — även lite — kan ge ett mycket bättre svar. Om första svaret missar är det en signal att fråga annorlunda.'
+        ),
+        steps: [
+          L('Ask your question once', 'Ställ din fråga en gång'),
+          L('Rephrase it — add a word, change the angle — and compare', 'Formulera om den — lägg till ett ord, byt vinkel — och jämför')
+        ]
       },
       {
         id: 'l1-t10', type: 'nice_to_have',
@@ -173,17 +181,21 @@ export const LEVELS = [
         id: 'l1-t11', type: 'nice_to_have',
         title: L('Use AI as a translator', 'Använd AI som översättare'),
         summary: L(
-          'AI translates between virtually any language pair with high accuracy.',
-          'AI översätter mellan i stort sett alla språkpar med hög träffsäkerhet.'
+          'AI translates between most language pairs — with strong accuracy for major languages, less so for rarer ones.',
+          'AI översätter mellan de flesta språkpar — med god träffsäkerhet för stora språk, sämre för ovanligare.'
         )
       },
       {
-        id: 'l1-t12', type: 'nice_to_have',
+        id: 'l1-t12', type: 'must_know',
         title: L('AI forgets between chats', 'AI glömmer mellan samtal'),
         summary: L(
-          'Each new chat is a blank slate. Re-share context each time (unless using Projects).',
-          'Varje nytt samtal är ett blankt blad. Dela kontext på nytt varje gång (utom i Projects).'
-        )
+          'Each new chat starts fresh — it has no memory of earlier conversations. Re-share the context each time, unless the tool offers Projects or a memory feature.',
+          'Varje nytt samtal börjar från noll — det minns inga tidigare samtal. Dela kontexten på nytt varje gång, om verktyget inte erbjuder Projects eller en minnesfunktion.'
+        ),
+        steps: [
+          L("Open a brand-new chat and notice it doesn't recall the last one", 'Öppna ett helt nytt samtal och märk att det inte minns det förra'),
+          L('Paste back the background it needs — or use a Project to keep it', 'Klistra in bakgrunden den behöver — eller använd en Project för att spara den')
+        ]
       },
       {
         id: 'l1-t13', type: 'nice_to_have',
