@@ -95,7 +95,14 @@ html, body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
 }
+
+/* Nothing should force the page wider than the viewport */
+img, svg, video, canvas, table { max-width: 100%; }
 
 button {
   font-family: inherit;
@@ -826,6 +833,7 @@ h1, h2, h3, h4, h5 {
   border-left: 2px solid currentColor;
   border-radius: 0 !important;
   color: var(--ink) !important;
+  overflow-wrap: anywhere;
 }
 .sandbox-cell.before .sandbox-prompt { border-left-color: #B95548; }
 .sandbox-cell.after .sandbox-prompt { border-left-color: #5F8A5F; }
@@ -860,8 +868,28 @@ h1, h2, h3, h4, h5 {
   background: transparent !important;
   display: flex !important;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  flex-wrap: wrap;
 }
+.sandbox-cta-hint {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+.sandbox-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--line-strong);
+  border-top-color: var(--lv-color, var(--coral));
+  border-radius: 999px;
+  animation: spin 0.7s linear infinite;
+  vertical-align: -1px;
+  margin-right: 2px;
+}
+.sandbox-response { animation: tip-detail-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
 .btn {
   font-size: 13px;
@@ -942,6 +970,7 @@ h1, h2, h3, h4, h5 {
   margin: 14px 0 0 !important;
   color: var(--ink) !important;
   display: block;
+  overflow-wrap: anywhere;
 }
 
 /* Compact (nice-to-have) */
@@ -1413,7 +1442,7 @@ h1, h2, h3, h4, h5 {
   pointer-events: none;
   animation: bubble-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   width: max-content;
-  max-width: 320px;
+  max-width: min(320px, calc(100vw - 48px));
   text-align: left;
   text-wrap: pretty;
   box-shadow:
@@ -1466,11 +1495,15 @@ h1, h2, h3, h4, h5 {
   .journey-hero { grid-template-columns: 1fr; gap: 24px; }
   .journey-stat { text-align: left; }
   .rail {
-    grid-template-columns: repeat(6, 220px);
+    grid-template-columns: repeat(6, 200px);
     overflow-x: auto;
     padding-bottom: 16px;
     scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
   }
+  .rail-seg { scroll-snap-align: start; }
 }
 @media (max-width: 760px) {
   .home-spec { grid-template-columns: 60px 1fr !important; gap: 20px !important; padding: 24px 0 !important; }
@@ -1510,6 +1543,66 @@ h1, h2, h3, h4, h5 {
     border-top: 1px solid var(--line) !important;
     padding-top: 28px !important;
   }
+}
+
+/* Phones — keep type readable at one zoom level, no sideways scroll */
+@media (max-width: 520px) {
+  .main { padding-top: 24px; padding-bottom: 88px; }
+
+  /* Keep the top bar on one row without overflowing */
+  .topbar-inner { gap: 10px; padding-left: 16px; padding-right: 16px; }
+  .brand { font-size: 15px; gap: 8px; min-width: 0; }
+  .top-nav { gap: 2px; }
+  .top-nav button { padding: 7px 9px; font-size: 13px; }
+  .theme-toggle { margin-left: 4px; width: 32px; height: 32px; }
+  .lang-toggle { margin-left: 6px; }
+  .lang-toggle button { padding: 4px 8px; }
+
+  /* Level header */
+  .lv-numeral { font-size: 64px; }
+  .lv-tagline { font-size: 17px; }
+  .lv-desc { font-size: 16px; }
+
+  /* Section titles were fixed at 40px — too wide for small screens */
+  .section { margin: 48px 0; }
+  .section-head { gap: 12px; }
+  .section-head h2 { font-size: 26px; }
+
+  /* Tips */
+  .tip {
+    grid-template-columns: 36px 1fr;
+    column-gap: 14px;
+    padding: 20px 0 22px;
+  }
+  .tip-idx { font-size: 22px; }
+  .tip-title { font-size: 21px !important; }
+  .tip-summary { font-size: 16px !important; }
+  .step-text { font-size: 16px !important; }
+
+  /* Reveal + journey cards */
+  .reveal-q { font-size: 19px !important; }
+  .journey-card-title { font-size: 21px !important; }
+  .journey-card .head { gap: 12px !important; flex-wrap: wrap; }
+
+  /* Home hero */
+  .home-hero { padding: 28px 0 32px; gap: 28px; }
+  .home-hero .lede { font-size: 18px; }
+
+  /* Journey stat numeral */
+  .journey-stat .big { font-size: 56px; }
+
+  /* Spectrum bars get cramped at 6 columns — shorten them */
+  .spectrum { gap: 5px; }
+  .spec-bar { height: 88px; }
+  .spec-bar .roman { font-size: 12px; }
+  .spec-cap { font-size: 10px; }
+
+  /* Status buttons wrap comfortably */
+  .status-row { gap: 6px !important; }
+  .status-btn { padding: 7px 13px !important; }
+
+  /* Smaller floating Clawd so it doesn't crowd content */
+  .clawd-float { bottom: 16px; right: 16px; }
 }
 
 @keyframes spin { to { transform: rotate(360deg); } }

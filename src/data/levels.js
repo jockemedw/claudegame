@@ -36,7 +36,15 @@ export const LEVELS = [
         demo: {
           kind: 'before_after',
           before: L('stockholm weather may', 'stockholm väder maj'),
-          after: L('What is the weather typically like in Stockholm during May?', 'Hur är vädret vanligtvis i Stockholm under maj?')
+          after: L('What is the weather typically like in Stockholm during May?', 'Hur är vädret vanligtvis i Stockholm under maj?'),
+          responseBefore: L(
+            "I'll do my best with that — Stockholm in May is fairly mild, maybe 10–18°C? (I'm guessing what you actually want to know.)",
+            'Jag gör mitt bästa — Stockholm i maj är ganska milt, kanske 10–18°C? (Jag gissar vad du egentligen vill veta.)'
+          ),
+          responseAfter: L(
+            'In May, Stockholm is mild and bright: daytime highs around 12–18°C, cool nights near 5°C, and long daylight. Pack layers and a light rain jacket — occasional showers are common.',
+            'I maj är Stockholm milt och ljust: dagstemperaturer runt 12–18°C, svala nätter kring 5°C och långa dagar. Ta med lager och en tunn regnjacka — enstaka skurar är vanliga.'
+          )
         }
       },
       {
@@ -85,7 +93,15 @@ export const LEVELS = [
         demo: {
           kind: 'before_after',
           before: L('What is machine learning, how does it work, what are the types, and where is it used?', 'Vad är maskininlärning, hur fungerar det, vilka typer finns, och var används det?'),
-          after: L('What is machine learning, explained simply?', 'Vad är maskininlärning, enkelt förklarat?')
+          after: L('What is machine learning, explained simply?', 'Vad är maskininlärning, enkelt förklarat?'),
+          responseBefore: L(
+            'Here is a little on each: what it is… how it works… the types… where it is used… — four shallow paragraphs that never go deep on the part you cared about.',
+            'Här är lite om varje: vad det är… hur det fungerar… typerna… var det används… — fyra ytliga stycken som aldrig går på djupet med det du faktiskt undrade.'
+          ),
+          responseAfter: L(
+            'Machine learning is teaching a computer by example instead of by rules: you show it lots of data, it finds patterns, and it uses them to make predictions — like learning to spot spam from thousands of sample emails.',
+            'Maskininlärning är att lära en dator genom exempel istället för regler: du visar mängder av data, den hittar mönster och använder dem för att förutsäga nya fall — som att lära sig känna igen skräppost från tusentals exempelmejl.'
+          )
         }
       },
       {
@@ -106,7 +122,15 @@ export const LEVELS = [
         demo: {
           kind: 'before_after',
           before: L('Explain blockchain', 'Förklara blockchain'),
-          after: L("Explain blockchain like I'm 12 years old", 'Förklara blockchain som jag är 12 år gammal')
+          after: L("Explain blockchain like I'm 12 years old", 'Förklara blockchain som jag är 12 år gammal'),
+          responseBefore: L(
+            'A blockchain is a distributed, immutable ledger secured by cryptographic hashing across a decentralized peer-to-peer network of nodes reaching consensus… (technically correct, but dense).',
+            'En blockchain är en distribuerad, oföränderlig liggare som säkras med kryptografisk hashning över ett decentraliserat peer-to-peer-nätverk av noder som når konsensus… (tekniskt korrekt, men tungt).'
+          ),
+          responseAfter: L(
+            'Imagine a notebook the whole class shares. Whenever someone adds a line, everyone copies it down — so nobody can secretly erase or change it later. That shared, tamper-proof notebook is a blockchain.',
+            'Tänk dig en anteckningsbok som hela klassen delar. När någon skriver en rad skriver alla av den — så ingen kan smygradera eller ändra den i efterhand. Den delade, manipuleringssäkra boken är en blockchain.'
+          )
         }
       },
       {
@@ -198,7 +222,15 @@ export const LEVELS = [
         demo: {
           kind: 'before_after',
           before: L('How do I write a good introduction?', 'Hur skriver jag en bra inledning?'),
-          after: L("I'm writing a research paper on climate change for a university course. How do I write a compelling introduction?", 'Jag skriver en uppsats om klimatförändringar för en universitetskurs. Hur skriver jag en gripande inledning?')
+          after: L("I'm writing a research paper on climate change for a university course. How do I write a compelling introduction?", 'Jag skriver en uppsats om klimatförändringar för en universitetskurs. Hur skriver jag en gripande inledning?'),
+          responseBefore: L(
+            'Start with a hook, give some background, and end with your main point. (Generic advice — it has no idea what you are actually writing.)',
+            'Börja med en krok, ge lite bakgrund och avsluta med din huvudpoäng. (Generella råd — den vet inte vad du faktiskt skriver.)'
+          ),
+          responseAfter: L(
+            'For a climate-change paper, open with a striking, recent figure to set the stakes, narrow quickly to your specific research question, and close the intro with a clear thesis the rest of the paper will defend. Keep it to one tight paragraph.',
+            'För en klimatuppsats: öppna med en slående, färsk siffra som sätter insatsen, smalna snabbt av till din specifika forskningsfråga och avsluta inledningen med en tydlig tes som resten av uppsatsen försvarar. Håll det till ett stramt stycke.'
+          )
         }
       },
       {
@@ -250,7 +282,7 @@ export const LEVELS = [
           a: L("Statistics, scientific studies, quotes from people, legal information, medical advice, recent news, and anything you'll share with others.", 'Statistik, vetenskapliga studier, citat från personer, juridisk information, medicinska råd, aktuella nyheter, och allt du ska dela med andra.')
         }
       },
-      { id: 'l2-t7', type: 'nice_to_have', title: L('Specify your audience', 'Specificera målgrupp'), summary: L('"Explain to a non-technical manager" or "for teenagers" shapes everything.', '"Förklara för en icke-teknisk chef" eller "för tonåringar" formar allt.'), demo: { kind: 'before_after', before: L('Explain APIs', 'Förklara API:er'), after: L('Explain APIs to a marketing manager with no technical background', 'Förklara API:er för en marknadschef utan teknisk bakgrund') } },
+      { id: 'l2-t7', type: 'nice_to_have', title: L('Specify your audience', 'Specificera målgrupp'), summary: L('"Explain to a non-technical manager" or "for teenagers" shapes everything.', '"Förklara för en icke-teknisk chef" eller "för tonåringar" formar allt.'), demo: { kind: 'before_after', before: L('Explain APIs', 'Förklara API:er'), after: L('Explain APIs to a marketing manager with no technical background', 'Förklara API:er för en marknadschef utan teknisk bakgrund'), responseBefore: L('An API is an application programming interface exposing endpoints over HTTP for client-server communication via request/response payloads… (accurate, but jargon-heavy).', 'Ett API är ett application programming interface som exponerar endpoints över HTTP för klient-server-kommunikation via request/response… (korrekt, men full av jargong).'), responseAfter: L('Think of an API like a waiter. You (one app) tell the waiter your order, they carry it to the kitchen (another app) and bring back the result — and you never need to know how the kitchen works. It is how one piece of software orders things from another.', 'Tänk på ett API som en servitör. Du (en app) säger din beställning, servitören bär den till köket (en annan app) och kommer tillbaka med resultatet — du behöver aldrig veta hur köket fungerar. Så beställer en mjukvara saker av en annan.') } },
       { id: 'l2-t8', type: 'nice_to_have', title: L('Ask for pros and cons', 'Be om för- och nackdelar'), summary: L('A pros/cons list forces balanced analysis instead of one-sided enthusiasm.', 'En för/nackdel-lista tvingar fram balanserad analys istället för ensidig entusiasm.') },
       { id: 'l2-t9', type: 'nice_to_have', title: L('Request concrete examples', 'Be om konkreta exempel'), summary: L('Abstract explanations become clear with examples. Ask: "Can you give me a real-world example?"', 'Abstrakta förklaringar blir tydliga med exempel. Fråga: "Kan du ge ett verkligt exempel?"') },
       { id: 'l2-t10', type: 'nice_to_have', title: L('Ask for step-by-step', 'Be om steg för steg'), summary: L('For any process, "give me step-by-step" turns vague guidance into a checklist.', 'För vilken process som helst, "steg för steg" gör vag vägledning till en checklista.') },
@@ -283,7 +315,15 @@ export const LEVELS = [
         demo: {
           kind: 'before_after',
           before: L('Review my business plan', 'Granska min affärsplan'),
-          after: L('You are a critical venture capitalist who has seen 500 pitches fail. Review my business plan and identify the 3 most likely reasons investors would pass.', 'Du är en kritisk riskkapitalist som sett 500 pitcher misslyckas. Granska min affärsplan och hitta de 3 mest troliga skälen till att investerare skulle tacka nej.')
+          after: L('You are a critical venture capitalist who has seen 500 pitches fail. Review my business plan and identify the 3 most likely reasons investors would pass.', 'Du är en kritisk riskkapitalist som sett 500 pitcher misslyckas. Granska min affärsplan och hitta de 3 mest troliga skälen till att investerare skulle tacka nej.'),
+          responseBefore: L(
+            'This looks solid! The idea has real potential and the plan is well structured. A few small suggestions to polish it… (agreeable and vague — it tells you what you want to hear).',
+            'Det här ser stabilt ut! Idén har verklig potential och planen är välstrukturerad. Några små förslag för att putsa den… (medgörligt och vagt — den säger det du vill höra).'
+          ),
+          responseAfter: L(
+            'Three reasons an investor would pass: 1) the market size is never quantified, so the upside is unclear; 2) no defensible moat — this is easy to copy; 3) the projections assume 40% monthly growth with no basis. Fix these before you pitch.',
+            'Tre skäl att en investerare tackar nej: 1) marknadsstorleken kvantifieras aldrig, så uppsidan är oklar; 2) ingen försvarbar vallgrav — lätt att kopiera; 3) prognoserna antar 40 % månadstillväxt utan grund. Åtgärda detta innan du pitchar.'
+          )
         }
       },
       {
@@ -308,7 +348,7 @@ export const LEVELS = [
       { id: 'l3-t6', type: 'must_know', title: L('Know when NOT to use AI', 'Veta när AI inte ska användas'), summary: L('Confidential data, legal/medical decisions without verification, anything requiring real-time data.', 'Konfidentiella data, juridiska/medicinska beslut utan verifiering, allt som kräver realtidsdata.') },
       { id: 'l3-t7', type: 'nice_to_have', title: L('Tell AI what NOT to do', 'Säg vad AI INTE ska göra'), summary: L("Negative constraints are as powerful as positive ones. \"Don't use jargon. Don't recommend paid tools.\"", 'Negativa begränsningar är lika starka som positiva. "Använd inte jargong. Rekommendera inte betalverktyg."') },
       { id: 'l3-t8', type: 'nice_to_have', title: L('Use constraints to sharpen output', 'Använd begränsningar för skärpa'), summary: L('"In exactly 3 bullet points" or "max 150 words" forces precision.', '"I exakt 3 punkter" eller "max 150 ord" tvingar fram precision.') },
-      { id: 'l3-t9', type: 'nice_to_have', title: L('Ask AI to think step by step', 'Be AI tänka steg för steg'), summary: L('Adding "think step by step" before complex questions improves reasoning.', 'Tillägget "tänk steg för steg" före komplexa frågor förbättrar resonemanget.'), demo: { kind: 'before_after', before: L('Should I accept this job offer?', 'Ska jag tacka ja till det här jobberbjudandet?'), after: L('Think step by step: what factors should I consider when evaluating this job offer?', 'Tänk steg för steg: vilka faktorer bör jag väga när jag utvärderar det här jobberbjudandet?') } },
+      { id: 'l3-t9', type: 'nice_to_have', title: L('Ask AI to think step by step', 'Be AI tänka steg för steg'), summary: L('Adding "think step by step" before complex questions improves reasoning.', 'Tillägget "tänk steg för steg" före komplexa frågor förbättrar resonemanget.'), demo: { kind: 'before_after', before: L('Should I accept this job offer?', 'Ska jag tacka ja till det här jobberbjudandet?'), after: L('Think step by step: what factors should I consider when evaluating this job offer?', 'Tänk steg för steg: vilka faktorer bör jag väga när jag utvärderar det här jobberbjudandet?'), responseBefore: L("I can't decide that for you — it really depends on your situation. (A flat non-answer.)", 'Det kan jag inte avgöra åt dig — det beror helt på din situation. (Ett platt icke-svar.)'), responseAfter: L('Step by step: 1) Compensation vs. your current role and cost of living. 2) Growth — what you will learn and where it leads. 3) The team and your manager. 4) Work-life fit and commute. 5) Risk and stability. Score each, then see which way it leans.', 'Steg för steg: 1) Lön jämfört med nuvarande roll och levnadskostnad. 2) Utveckling — vad du lär dig och vart det leder. 3) Teamet och din chef. 4) Balans och pendling. 5) Risk och stabilitet. Betygsätt varje, se sedan åt vilket håll det lutar.') } },
       { id: 'l3-t10', type: 'nice_to_have', title: L('Chain prompts deliberately', 'Kedja promptar avsiktligt'), summary: L('The output of one prompt becomes the input of the next.', 'Output från en prompt blir input till nästa.') },
       { id: 'l3-t11', type: 'nice_to_have', title: L('Ask for criticism of your own work', 'Be om kritik av ditt arbete'), summary: L('"What are the 3 weakest parts of this argument?" beats "Is this good?"', '"Vilka är de 3 svagaste delarna i argumentet?" slår "Är detta bra?"') },
       { id: 'l3-t12', type: 'nice_to_have', title: L('Use a persona to avoid sycophancy', 'Använd en persona mot inställsamhet'), summary: L('AI tends to agree. Assign a skeptic role for genuine pushback.', 'AI tenderar att hålla med. Ge den en skeptisk roll för äkta motargument.') },
@@ -328,7 +368,7 @@ export const LEVELS = [
     description: L('You use AI to challenge your assumptions, manage cognitive load, and steelman opposing views. The output is your own better thinking.', 'Du använder AI för att utmana dina antaganden, hantera kognitiv belastning, och stärka motsidans argument. Utfallet är ditt eget bättre tänkande.'),
     transition: L('You want AI to do things, not just answer things.', 'Du vill att AI ska göra saker, inte bara svara på saker.'),
     tips: [
-      { id: 'l4-t1', type: 'must_know', title: L('Chain-of-thought: reason first', 'Chain-of-thought: resonera först'), summary: L('Explicitly asking AI to reason first improves accuracy on complex problems.', 'Att uttryckligen be AI resonera först förbättrar precisionen i komplexa problem.'), demo: { kind: 'before_after', before: L("What's the best pricing model for my SaaS?", 'Vilken är bästa prismodellen för min SaaS?'), after: L('Before answering, think through the tradeoffs of different SaaS pricing models, then recommend one.', 'Innan du svarar, tänk igenom avvägningarna för olika SaaS-prismodeller, rekommendera sedan en.') } },
+      { id: 'l4-t1', type: 'must_know', title: L('Chain-of-thought: reason first', 'Chain-of-thought: resonera först'), summary: L('Explicitly asking AI to reason first improves accuracy on complex problems.', 'Att uttryckligen be AI resonera först förbättrar precisionen i komplexa problem.'), demo: { kind: 'before_after', before: L("What's the best pricing model for my SaaS?", 'Vilken är bästa prismodellen för min SaaS?'), after: L('Before answering, think through the tradeoffs of different SaaS pricing models, then recommend one.', 'Innan du svarar, tänk igenom avvägningarna för olika SaaS-prismodeller, rekommendera sedan en.'), responseBefore: L('Go with per-seat pricing — it is the most common model for SaaS. (A confident answer with no reasoning behind it.)', 'Kör på pris per användare — det är den vanligaste modellen för SaaS. (Ett tvärsäkert svar utan resonemang bakom.)'), responseAfter: L('Tradeoffs first: per-seat is simple but caps growth; usage-based aligns price with value but is unpredictable for buyers; tiered captures segments but adds complexity. For most early SaaS, start tiered with a usage component, then refine once you see how customers actually consume it.', 'Avvägningar först: per användare är enkelt men bromsar tillväxt; förbrukningsbaserat kopplar pris till värde men blir oförutsägbart för köparen; nivåbaserat fångar segment men ökar komplexiteten. För de flesta tidiga SaaS: börja nivåbaserat med en förbrukningskomponent och justera när du ser hur kunderna faktiskt använder produkten.') } },
       { id: 'l4-t2', type: 'must_know', title: L('Manage the context window', 'Hantera kontextfönstret'), summary: L("AI memory is the current chat. Long chats degrade — summarize and restart.", "AI:s minne är det aktuella samtalet. Långa samtal degraderar — sammanfatta och börja om.") },
       { id: 'l4-t3', type: 'must_know', title: L('Use Projects for persistent context', 'Använd Projects för bestående kontext'), summary: L("Claude's Projects let you define persistent instructions and upload reference documents.", 'Claude:s Projects låter dig definiera bestående instruktioner och ladda upp referensdokument.') },
       { id: 'l4-t4', type: 'must_know', title: L('Steelman the opposing view', 'Stärk motsidans argument'), summary: L('Ask AI to make the strongest possible case against your position.', 'Be AI bygga det starkaste möjliga argumentet mot din position.'), demo: { kind: 'reveal', q: L('What is steelmanning?', 'Vad är steelmanning?'), a: L("The opposite of a strawman. You construct the strongest version of an opposing argument. It forces genuine engagement with counterarguments and leads to more robust decisions.", 'Motsatsen till halmgubbe. Du konstruerar den starkaste versionen av motståndarens argument. Det tvingar fram äkta engagemang med motargument och ger robustare beslut.') } },
