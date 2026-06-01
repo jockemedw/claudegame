@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { STR } from '../data/levels';
 import Sandbox from './Sandbox';
 import Reveal from './Reveal';
+import Choice from './Choice';
 
 export default function TipMustKnow({
   tip, idx, lang,
@@ -94,6 +95,9 @@ export default function TipMustKnow({
             )}
             {tip.demo?.kind === 'code' && (
               <Reveal demo={tip.demo} lang={lang} isCode />
+            )}
+            {tip.demo?.kind === 'choice' && (
+              <Choice demo={tip.demo} lang={lang} />
             )}
 
             <div className="status-row">
