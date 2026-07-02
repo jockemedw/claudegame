@@ -16,25 +16,15 @@ export default function Sandbox({ demo, lang }) {
     setTimeout(() => setPhase('revealed'), 650);
   }
 
-  function reset() {
-    setPhase('idle');
-  }
-
   function cellResponse(text) {
-    if (!hasResponses) {
-      // Fallback for demos without authored responses
-      return <div className="sandbox-response empty">—</div>;
-    }
-    if (phase === 'idle') {
-      // Keep it compact — no empty band before the user asks
-      return null;
-    }
+    if (!hasResponses) return <div className="sandbox-response empty">—</div>;
+    if (phase === 'idle') return null;
     if (phase === 'revealed') {
       return <div className="sandbox-response">{text[lang]}</div>;
     }
     return (
       <div className="sandbox-response empty" aria-live="polite">
-        <span className="sandbox-spinner" aria-hidden="true" /> {S.asking[lang]}
+        <span className="spinner" aria-hidden="true" /> {S.asking[lang]}
       </div>
     );
   }
@@ -47,18 +37,12 @@ export default function Sandbox({ demo, lang }) {
       </div>
       <div className="sandbox-grid">
         <div className="sandbox-cell before">
-          <div className="cell-head">
-            <span className="mini-dot" />
-            {S.before[lang]}
-          </div>
+          <span className="cell-tag"><span className="mini-dot" />{S.before[lang]}</span>
           <div className="sandbox-prompt">{beforePrompt}</div>
           {cellResponse(demo.responseBefore || { en: '', sv: '' })}
         </div>
         <div className="sandbox-cell after">
-          <div className="cell-head">
-            <span className="mini-dot" />
-            {S.after[lang]}
-          </div>
+          <span className="cell-tag"><span className="mini-dot" />{S.after[lang]}</span>
           <div className="sandbox-prompt">{afterPrompt}</div>
           {cellResponse(demo.responseAfter || { en: '', sv: '' })}
         </div>
@@ -67,7 +51,7 @@ export default function Sandbox({ demo, lang }) {
       {hasResponses && (
         <div className="sandbox-foot">
           {phase === 'revealed' ? (
-            <button type="button" className="btn ghost" onClick={reset}>
+            <button type="button" className="btn ghost" onClick={() => setPhase('idle')}>
               {S.resetDemo[lang]}
             </button>
           ) : (
@@ -79,7 +63,7 @@ export default function Sandbox({ demo, lang }) {
             >
               {phase === 'loading' ? (
                 <>
-                  <span className="sandbox-spinner sandbox-spinner-on-fill" aria-hidden="true" />
+                  <span className="spinner" aria-hidden="true" />
                   {S.asking[lang]}
                 </>
               ) : (
@@ -88,7 +72,7 @@ export default function Sandbox({ demo, lang }) {
             </button>
           )}
           {phase === 'idle' && (
-            <span className="sandbox-cta-hint">{S.emptyResponse[lang]}</span>
+            <span className="sandbox-hint">{S.emptyResponse[lang]}</span>
           )}
         </div>
       )}

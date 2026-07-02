@@ -1,4 +1,61 @@
+import { useEffect, useState } from 'react';
 import { LEVELS, STR } from '../data/levels';
+
+function useCountUp(target, duration = 1100) {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    let raf;
+    const start = performance.now();
+    const tick = (t) => {
+      const k = Math.min(1, (t - start) / duration);
+      const eased = 1 - Math.pow(1 - k, 3);
+      setValue(Math.round(target * eased));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, duration]);
+  return value;
+}
+
+function ProgressRing({ pct }) {
+  const R = 84;
+  const C = 2 * Math.PI * R;
+  const [drawn, setDrawn] = useState(0);
+  useEffect(() => {
+    const t = setTimeout(() => setDrawn(pct), 80);
+    return () => clearTimeout(t);
+  }, [pct]);
+  const shown = useCountUp(pct);
+  return (
+    <div className="ring-wrap">
+      <svg width="190" height="190" viewBox="0 0 190 190">
+        <defs>
+          <linearGradient id="ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style={{ stopColor: 'var(--l1)' }} />
+            <stop offset="30%" style={{ stopColor: 'var(--l2)' }} />
+            <stop offset="55%" style={{ stopColor: 'var(--l3)' }} />
+            <stop offset="80%" style={{ stopColor: 'var(--l4)' }} />
+            <stop offset="100%" style={{ stopColor: 'var(--l5)' }} />
+          </linearGradient>
+        </defs>
+        <circle className="ring-track" cx="95" cy="95" r={R} fill="none" strokeWidth="11" />
+        <circle
+          className="ring-fill"
+          cx="95" cy="95" r={R}
+          fill="none"
+          stroke="url(#ring-grad)"
+          strokeWidth="11"
+          strokeDasharray={C}
+          strokeDashoffset={C * (1 - drawn / 100)}
+        />
+      </svg>
+      <div className="ring-center">
+        <div className="big">{shown}<sup>%</sup></div>
+      </div>
+    </div>
+  );
+}
 
 export default function Journey({ lang, progress, onGoLevel }) {
   const S = STR;
@@ -19,72 +76,57 @@ export default function Journey({ lang, progress, onGoLevel }) {
   })).filter(g => g.tips.length > 0);
 
   return (
-    <div className="fade-in">
-      <div className="journey-hero">
-        <div>
+    <div className="wrap">
+      <div className="journey-head">
+        <ProgressRing pct={pct} />
+        <div className="journey-title">
           <h1>{S.journeyTitle[lang]}</h1>
-          <div className="sub">{S.journeySub[lang]}</div>
+          <div className="sub">
+            {S.journeySub[lang]} — {totalMastered} / {totalMust} {S.mustKnowsMastered[lang]}.
+          </div>
+          <div className="jbars">
+            {LEVELS.map(lv => {
+              const mk = lv.tips.filter(t => t.type === 'must_know');
+              const done = mk.filter(t => progress[t.id]?.status === 'mastered').length;
+              const lvPct = mk.length === 0 ? 0 : (done / mk.length) * 100;
+              return (
+                <button key={lv.id} className="jbar" style={{ '--jc': lv.color }} onClick={() => onGoLevel(lv.id)}>
+                  <span className="j-roman">{String(lv.id).padStart(2, '0')}</span>
+                  <span className="j-name">{lv.title[lang]}</span>
+                  <span className="j-track"><span className="j-fill" style={{ width: `${lvPct}%`, display: 'block' }} /></span>
+                  <span className="j-count">{done}/{mk.length}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-        <div className="journey-stat">
-          <div className="big">{pct}<span style={{ fontSize: 36, opacity: 0.7 }}>%</span></div>
-          <div className="lbl">{totalMastered} / {totalMust} {S.mustKnowsMastered[lang]}</div>
-        </div>
-      </div>
-
-      <div className="spectrum">
-        {LEVELS.map(lv => {
-          const mk = lv.tips.filter(t => t.type === 'must_know');
-          const done = mk.filter(t => progress[t.id]?.status === 'mastered').length;
-          const lvPct = mk.length === 0 ? 0 : (done / mk.length) * 100;
-          return (
-            <button
-              key={lv.id}
-              className="spec-col"
-              onClick={() => onGoLevel(lv.id)}
-              style={{ background: 'none', border: 'none', textAlign: 'center', cursor: 'pointer', padding: 0 }}
-            >
-              <div className="spec-bar" style={{ '--spec-color': lv.color }}>
-                <div className="spec-fill" style={{ height: `${lvPct}%`, background: lv.color }} />
-                <div className="roman">{lv.roman}</div>
-              </div>
-              <div className="spec-cap">{done}/{mk.length}</div>
-            </button>
-          );
-        })}
       </div>
 
       <section className="journey-section">
-        <div className="section-head">
+        <div className="section-heading">
           <h2>{S.toMaster[lang]}</h2>
           {toMaster.length > 0 ? (
-            <span className="count">{toMaster.reduce((a, g) => a + g.tips.length, 0)} {S.remaining[lang]}</span>
+            <span className="tag">{toMaster.reduce((a, g) => a + g.tips.length, 0)} {S.remaining[lang]}</span>
           ) : (
-            <span className="count" style={{ color: '#5A8C5D' }}>{S.allDone[lang]}</span>
+            <span className="tag" style={{ color: 'var(--good)' }}>{S.allDone[lang]}</span>
           )}
         </div>
         {toMaster.length === 0 ? (
-          <div className="empty-card">{S.emptyMaster[lang]}</div>
+          <div className="empty-card" style={{ marginTop: 20 }}>{S.emptyMaster[lang]}</div>
         ) : (
-          <div>
+          <div style={{ marginTop: 20 }}>
             {toMaster.map(g => (
               <button
                 key={g.level.id}
-                className="journey-card"
+                className="jcard"
+                style={{ '--jc': g.level.color }}
                 onClick={() => onGoLevel(g.level.id)}
-                style={{
-                  '--card-color': g.level.color,
-                  '--card-soft': g.level.colorSoft,
-                  '--card-deep': g.level.colorDeep,
-                  width: '100%',
-                  textAlign: 'left',
-                  display: 'block',
-                }}
               >
-                <div className="head">
-                  <span className="chip">{S.level[lang]} {g.level.roman}</span>
-                  <h3>{g.level.title[lang]}</h3>
-                  <span className="arrow">→</span>
-                </div>
+                <span className="head">
+                  <span className="chip">{S.level[lang]} {String(g.level.id).padStart(2, '0')}</span>
+                  <span className="jcard-title">{g.level.title[lang]}</span>
+                  <span className="arrow" aria-hidden="true">→</span>
+                </span>
                 <ul>
                   {g.tips.map(t => <li key={t.id}>{t.title[lang]}</li>)}
                 </ul>
@@ -94,33 +136,26 @@ export default function Journey({ lang, progress, onGoLevel }) {
         )}
       </section>
 
-      <section className="journey-section">
-        <div className="section-head">
+      <section className="journey-section" style={{ marginBottom: 56 }}>
+        <div className="section-heading">
           <h2>{S.bookmarks[lang]}</h2>
-          <span className="count">{bookmarks.reduce((a, g) => a + g.tips.length, 0)} {S.bookmarked[lang]}</span>
+          <span className="tag">{bookmarks.reduce((a, g) => a + g.tips.length, 0)} {S.bookmarked[lang]}</span>
         </div>
         {bookmarks.length === 0 ? (
-          <div className="empty-card">{S.emptyBookmarks[lang]}</div>
+          <div className="empty-card" style={{ marginTop: 20 }}>{S.emptyBookmarks[lang]}</div>
         ) : (
-          <div>
+          <div style={{ marginTop: 20 }}>
             {bookmarks.map(g => (
               <button
                 key={g.level.id}
-                className="journey-card"
+                className="jcard"
+                style={{ '--jc': 'var(--coral)' }}
                 onClick={() => onGoLevel(g.level.id)}
-                style={{
-                  '--card-color': 'var(--coral)',
-                  '--card-soft': 'var(--coral-soft)',
-                  '--card-deep': 'var(--coral-deep)',
-                  width: '100%',
-                  textAlign: 'left',
-                  display: 'block',
-                }}
               >
-                <div className="head">
-                  <span className="chip">{S.level[lang]} {g.level.roman} · {g.level.title[lang]}</span>
-                  <span className="arrow" style={{ marginLeft: 'auto' }}>→</span>
-                </div>
+                <span className="head">
+                  <span className="chip">{S.level[lang]} {String(g.level.id).padStart(2, '0')} · {g.level.title[lang]}</span>
+                  <span className="arrow" style={{ marginLeft: 'auto' }} aria-hidden="true">→</span>
+                </span>
                 <ul>
                   {g.tips.map(t => <li key={t.id}>{t.title[lang]}</li>)}
                 </ul>

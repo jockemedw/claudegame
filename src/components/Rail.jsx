@@ -1,4 +1,4 @@
-import { LEVELS, STR } from '../data/levels';
+import { LEVELS } from '../data/levels';
 
 export default function Rail({ currentLevel, onPick, lang, progressFor }) {
   return (
@@ -17,15 +17,14 @@ export default function Rail({ currentLevel, onPick, lang, progressFor }) {
               style={{ '--seg-color': lv.color, '--seg-soft': lv.colorSoft }}
               onClick={() => onPick(lv.id)}
             >
-              <span className="rail-bar" />
-              <span className="rail-num">{lv.roman}</span>
-              <span className="rail-title">{lv.title[lang]}</span>
-              <span className="rail-sub">
-                <span className="rail-dots">
-                  {dots.map((on, i) => (
-                    <span key={i} className={`rail-dot${on ? ' on' : ''}`} />
-                  ))}
-                </span>
+              <span className="rail-top">
+                <span className="rail-num">{String(lv.id).padStart(2, '0')}</span>
+                <span className="rail-title">{lv.title[lang]}</span>
+              </span>
+              <span className="rail-dots">
+                {dots.map((on, i) => (
+                  <span key={i} className={`rail-dot${on ? ' on' : ''}`} />
+                ))}
               </span>
             </button>
           );
@@ -34,4 +33,3 @@ export default function Rail({ currentLevel, onPick, lang, progressFor }) {
     </div>
   );
 }
-

@@ -19,53 +19,45 @@ export default function TipNice({
   }
 
   return (
-    <div style={{ '--lv-color': levelColor, '--lv-soft': levelColorSoft, '--lv-deep': levelColorDeep }}>
-      <button
-        className={`compact-row${open ? ' open' : ''}`}
-        onClick={() => setOpen(o => !o)}
-      >
-        <span className="compact-idx">{String(idx).padStart(2, '0')}</span>
+    <div
+      className={`nice-card${open ? ' open' : ''}`}
+      style={{ '--lv-color': levelColor, '--lv-soft': levelColorSoft, '--lv-deep': levelColorDeep }}
+    >
+      <button className="nice-head" onClick={() => setOpen(o => !o)} aria-expanded={open}>
         <span>
-          <span className="compact-title" style={{
-            color: status === 'mastered' ? 'var(--ink-3)' : 'var(--ink)',
-            textDecoration: status === 'mastered' ? 'line-through' : 'none',
-            textDecorationColor: levelColor,
-          }}>{tip.title[lang]}</span>
-          <div className="compact-summary">{tip.summary[lang]}</div>
+          <span className={`nice-title${status === 'mastered' ? ' nice-done' : ''}`} style={{ display: 'block' }}>
+            {status === 'mastered' && <span style={{ color: levelColor, textDecoration: 'none', display: 'inline-block', marginRight: 7 }}>✓</span>}
+            {tip.title[lang]}
+          </span>
+          <span className="nice-summary" style={{ display: 'block' }}>{tip.summary[lang]}</span>
         </span>
-        <span className="compact-arrow">{open ? '–' : '+'}</span>
+        <span className="nice-toggle" aria-hidden="true">+</span>
       </button>
-      {open && (
-        <div style={{ marginLeft: 32, padding: '8px 16px 18px' }}>
-          {tip.demo?.kind === 'before_after' && (
-            <Sandbox demo={tip.demo} lang={lang} accentColor={levelColor} />
-          )}
-          {tip.demo?.kind === 'reveal' && (
-            <Reveal demo={tip.demo} lang={lang} />
-          )}
-          {tip.demo?.kind === 'code' && (
-            <Reveal demo={tip.demo} lang={lang} isCode />
-          )}
-          {tip.demo?.kind === 'choice' && (
-            <Choice demo={tip.demo} lang={lang} />
-          )}
-          <div className="status-row" style={{ borderTop: '1px solid var(--line)', marginTop: tip.demo ? 14 : 0 }}>
-            <span className="label">{S.status[lang]}</span>
-            <button
-              className={`status-btn${status === 'want_to_learn' ? ' active want' : ''}`}
-              onClick={() => setStatus('want_to_learn')}
-            >
-              <span className="dot" style={{ background: 'var(--coral)' }} /> {S.wantToLearn[lang]}
-            </button>
-            <button
-              className={`status-btn${status === 'mastered' ? ' active mastered' : ''}`}
-              onClick={() => setStatus('mastered')}
-            >
-              <span className="dot" style={{ background: levelColor }} /> {S.mastered[lang]}
-            </button>
+      <div className="nice-body">
+        <div className="nice-body-clip">
+          <div className="nice-inner">
+            {tip.demo?.kind === 'before_after' && <Sandbox demo={tip.demo} lang={lang} />}
+            {tip.demo?.kind === 'reveal' && <Reveal demo={tip.demo} lang={lang} />}
+            {tip.demo?.kind === 'code' && <Reveal demo={tip.demo} lang={lang} isCode />}
+            {tip.demo?.kind === 'choice' && <Choice demo={tip.demo} lang={lang} />}
+            <div className="status-row">
+              <span className="status-label">{S.status[lang]}</span>
+              <button
+                className={`status-btn${status === 'want_to_learn' ? ' active want' : ''}`}
+                onClick={() => setStatus('want_to_learn')}
+              >
+                <span className="dot" /> {S.wantToLearn[lang]}
+              </button>
+              <button
+                className={`status-btn${status === 'mastered' ? ' active mastered' : ''}`}
+                onClick={() => setStatus('mastered')}
+              >
+                <span className="dot" /> {S.mastered[lang]}
+              </button>
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }
