@@ -3,6 +3,7 @@ import { LEVELS, STR } from './data/levels';
 import useProgress from './hooks/useProgress';
 import Gawd from './components/Gawd';
 import Rail from './components/Rail';
+import Home from './pages/Home';
 import LevelView from './pages/LevelView';
 import Journey from './pages/Journey';
 
@@ -35,9 +36,10 @@ export default function App() {
   const firstRender = useRef(true);
   useEffect(() => {
     if (firstRender.current) { firstRender.current = false; return; }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   }, [view]);
 
+  // Clawd reacts when a tip is newly mastered
   const lastProgressRef = useRef(progress);
   useEffect(() => {
     const S = STR;
@@ -80,15 +82,18 @@ export default function App() {
 
   return (
     <div className="app">
+      <div className="spectrum-edge" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
+
       <TopBar lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} view={view} goHome={goHome} goJourney={goJourney} />
 
-      {view.type !== 'home' && (
+      {view.type === 'level' && (
         <Rail currentLevel={currentLevel} onPick={goLevel} lang={lang} progressFor={progressFor} />
       )}
 
       <main className="main">
         {view.type === 'home' && (
-          <HomeView lang={lang} onStart={() => goLevel(1)} onJourney={goJourney} onPickLevel={goLevel} progressFor={progressFor} />
+          <Home lang={lang} onStart={() => goLevel(1)} onJourney={goJourney} onPickLevel={goLevel} progressFor={progressFor} />
         )}
         {view.type === 'level' && (
           <LevelView
@@ -98,6 +103,7 @@ export default function App() {
             updateProgress={updateProgress}
             clearProgress={clearProgress}
             onGoLevel={goLevel}
+            progressFor={progressFor}
           />
         )}
         {view.type === 'journey' && (
@@ -105,7 +111,17 @@ export default function App() {
         )}
       </main>
 
-      {view.type !== 'home' && (
+      <footer className="footer">
+        <div className="footer-inner">
+          <span className="foot-brand">{S.brand[lang]}</span>
+          <span className="foot-note">
+            <span className="spark">✦</span>{' '}
+            {lang === 'sv' ? 'Sex nivåer · framsteg sparas lokalt' : 'Six levels · progress saved locally'}
+          </span>
+        </div>
+      </footer>
+
+      {view.type === 'level' && (
         <div className="clawd-float">
           <Gawd
             size={84}
@@ -131,24 +147,24 @@ function TopBar({ lang, setLang, theme, setTheme, view, goHome, goJourney }) {
     <header className="topbar">
       <div className="topbar-inner">
         <button className="brand" onClick={goHome} aria-label="Home">
-          <span className="sparkle">✦</span>
-          <span>{S.brand[lang]}</span>
+          <span className="brand-mark" aria-hidden="true">✦</span>
+          <span className="brand-name">{S.brand[lang]}</span>
         </button>
-        <div className="top-nav">
+        <nav className="top-nav">
           <button
-            className={view.type === 'home' || view.type === 'level' ? 'active' : ''}
+            className={`nav-pill${view.type === 'home' || view.type === 'level' ? ' active' : ''}`}
             onClick={goHome}
           >
             {S.levels[lang]}
           </button>
           <button
-            className={view.type === 'journey' ? 'active' : ''}
+            className={`nav-pill${view.type === 'journey' ? ' active' : ''}`}
             onClick={goJourney}
           >
             {S.journey[lang]}
           </button>
           <button
-            className="theme-toggle"
+            className="icon-btn"
             onClick={() => setTheme(isDark ? 'light' : 'dark')}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
           >
@@ -163,128 +179,12 @@ function TopBar({ lang, setLang, theme, setTheme, view, goHome, goJourney }) {
               </svg>
             )}
           </button>
-          <div className="lang-toggle">
+          <div className="lang-switch" role="group" aria-label="Language">
             <button className={lang === 'en' ? 'active' : ''} onClick={() => setLang('en')}>EN</button>
             <button className={lang === 'sv' ? 'active' : ''} onClick={() => setLang('sv')}>SV</button>
           </div>
-        </div>
+        </nav>
       </div>
     </header>
-  );
-}
-
-function HomeGawd({ lang }) {
-  const [msg, setMsg] = useState(null);
-  const [mood, setMood] = useState('idle');
-  const S = STR;
-  const lines = [
-    S.clawdHello[lang],
-    S.clawdLevel[lang],
-    lang === 'sv' ? 'Klicka på en nivå för att börja.' : 'Pick a level to begin.',
-  ];
-  function speak() {
-    const m = lines[Math.floor(Math.random() * lines.length)];
-    setMsg(m);
-    setMood('talking');
-    clearTimeout(window.__gawdHomeTimer);
-    window.__gawdHomeTimer = setTimeout(() => { setMsg(null); setMood('idle'); }, 2600);
-  }
-  return <Gawd size={280} mood={mood} message={msg} onClick={speak} />;
-}
-
-function HomeView({ lang, onStart, onJourney, onPickLevel, progressFor }) {
-  const S = STR;
-  return (
-    <div className="fade-in">
-      <div className="home-hero">
-        <div>
-          <div className="lv-eyebrow" style={{ marginBottom: 20 }}>
-            <span className="dot" style={{ background: 'var(--coral)' }} />
-            {lang === 'sv' ? 'En guide för att tänka med Claude' : 'A guide to thinking with Claude'}
-          </div>
-          <h1>
-            {S.introHero[lang].split('.')[0]}.<br />
-            <em>{S.introHeroAccent[lang]}</em>
-          </h1>
-          <p className="lede">{S.introLede[lang]}</p>
-          <div className="ctas">
-            <button className="btn" onClick={onStart}>{S.start[lang]} →</button>
-            <button className="btn ghost" onClick={onJourney}>{S.jumpJourney[lang]}</button>
-          </div>
-        </div>
-        <div className="home-clawd">
-          <HomeGawd lang={lang} />
-        </div>
-      </div>
-
-      <section style={{ marginTop: 24, marginBottom: 60 }}>
-        <div style={{
-          display: 'flex', alignItems: 'baseline', gap: 16,
-          marginBottom: 24, paddingBottom: 16, borderBottom: '1px solid var(--line)',
-        }}>
-          <h2 className="serif" style={{ fontSize: 28, letterSpacing: '-0.02em', fontWeight: 400 }}>
-            {lang === 'sv' ? 'Resan i sex nivåer' : 'The six levels'}
-          </h2>
-          <span className="mono" style={{ fontSize: 12, color: 'var(--ink-3)' }}>
-            {S.level1To6[lang]}
-          </span>
-        </div>
-        <div className="home-spectrum">
-          {LEVELS.map((lv) => {
-            const p = progressFor(lv.id);
-            const pct = p.mustKnowTotal === 0 ? 0 : (p.mastered / p.mustKnowTotal) * 100;
-            return (
-              <button
-                key={lv.id}
-                className="home-spec"
-                onClick={() => onPickLevel(lv.id)}
-                style={{ '--c': lv.color, '--cs': lv.colorSoft, '--cd': lv.colorDeep }}
-              >
-                <div className="home-spec-bar">
-                  <div className="home-spec-fill" style={{ width: `${pct}%` }} />
-                  <div className="home-spec-numeral">{String(lv.id).padStart(2, '0')}</div>
-                </div>
-                <div className="home-spec-meta">
-                  <div className="home-spec-eyebrow">
-                    {S.level[lang]} {lv.id} · {lv.id < 3 ? (lang === 'sv' ? 'Nybörjare' : 'Beginner') : lv.id < 5 ? (lang === 'sv' ? 'Mellan' : 'Intermediate') : (lang === 'sv' ? 'Avancerad' : 'Advanced')}
-                  </div>
-                  <div className="home-spec-title">{lv.title[lang]}</div>
-                  <div className="home-spec-model">{lv.model[lang]}</div>
-                </div>
-                <div className="home-spec-progress">
-                  {p.mustKnowTotal > 0 ? `${p.mastered}/${p.mustKnowTotal}` : ''}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <section style={{ marginTop: 56, marginBottom: 40 }}>
-        <div className="home-notes">
-          <div className="note">
-            <div className="note-num">01</div>
-            <h3 className="serif">{lang === 'sv' ? 'Sex mentala modeller' : 'Six mental models'}</h3>
-            <p>{lang === 'sv'
-              ? 'Inte 100 promptar att memorera — sex sätt att tänka om AI, byggda på varandra.'
-              : 'Not 100 prompts to memorize — six ways of thinking about AI that build on each other.'}</p>
-          </div>
-          <div className="note">
-            <div className="note-num">02</div>
-            <h3 className="serif">{lang === 'sv' ? 'Före/efter-jämförelser' : 'Before/after comparisons'}</h3>
-            <p>{lang === 'sv'
-              ? 'Se skillnaden mellan en vag och en tydlig prompt, sida vid sida.'
-              : 'See the difference between a vague and a clear prompt, side by side.'}</p>
-          </div>
-          <div className="note">
-            <div className="note-num">03</div>
-            <h3 className="serif">{lang === 'sv' ? 'Spara din takt' : 'Track your pace'}</h3>
-            <p>{lang === 'sv'
-              ? 'Markera vad du vill lära dig, vad du bemästrat. Allt sparas lokalt — ingen inloggning.'
-              : "Mark what you want to learn, what you've mastered. Saved locally — no login."}</p>
-          </div>
-        </div>
-      </section>
-    </div>
   );
 }

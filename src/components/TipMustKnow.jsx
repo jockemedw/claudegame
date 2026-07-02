@@ -12,6 +12,7 @@ export default function TipMustKnow({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const S = STR;
+  const sv = lang === 'sv';
   const status = progress[tip.id]?.status || 'none';
   const stepsDone = progress[tip.id]?.steps || [];
   const stepCount = tip.steps?.length || 0;
@@ -31,93 +32,85 @@ export default function TipMustKnow({
     });
   }
 
-  const dotClass = status === 'mastered' ? 'mastered' : status === 'want_to_learn' ? 'want' : '';
-
   return (
-    <div
+    <article
       className={`tip${open ? ' open' : ''}`}
       style={{ '--lv-color': levelColor, '--lv-soft': levelColorSoft, '--lv-deep': levelColorDeep }}
     >
-      <div className="tip-idx">{String(idx).padStart(2, '0')}</div>
+      <button className="tip-head" onClick={() => setOpen(o => !o)} aria-expanded={open}>
+        <span className="tip-num" aria-hidden="true">
+          {status === 'mastered' ? <span className="tip-check-mark" style={{ color: levelColor }}>✓</span> : String(idx).padStart(2, '0')}
+        </span>
+        <span>
+          <span className="tip-title" style={{ display: 'block' }}>{tip.title[lang]}</span>
+          <span className="tip-summary" style={{ display: 'block' }}>{tip.summary[lang]}</span>
+          <span className="tip-badges">
+            {status === 'mastered' ? (
+              <span className="badge b-mastered"><span className="b-dot" />{S.mastered[lang]}</span>
+            ) : status === 'want_to_learn' ? (
+              <span className="badge b-want"><span className="b-dot" />{S.wantToLearn[lang]}</span>
+            ) : stepCount > 0 ? (
+              <span className="badge"><span className="b-dot" />{stepCount} {sv ? 'steg' : 'steps'}</span>
+            ) : null}
+            {tip.demo && (
+              <span className="badge b-demo"><span className="b-dot" />{S.tryItLive[lang]}</span>
+            )}
+          </span>
+        </span>
+        <span className="tip-toggle" aria-hidden="true">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+            <path d="M6 1.5v9M1.5 6h9" />
+          </svg>
+        </span>
+      </button>
+
       <div className="tip-body">
-        <div className="tip-row">
-          <div className="tip-main">
-            <h3 className="tip-title">{tip.title[lang]}</h3>
-            <p className="tip-summary">{tip.summary[lang]}</p>
-            <div className="tip-meta">
-              <span className={`tip-status-dot${dotClass ? ' ' + dotClass : ''}`} />
-              {status === 'mastered' ? (
-                <span style={{ color: levelColorDeep, fontWeight: 600 }}>{S.mastered[lang]}</span>
-              ) : status === 'want_to_learn' ? (
-                <span style={{ color: 'var(--coral-deep)', fontWeight: 600 }}>{S.wantToLearn[lang]}</span>
-              ) : (
-                <span>{stepCount > 0 ? `${stepCount} ${lang === 'sv' ? 'steg' : 'steps'}` : ''}</span>
+        <div className="tip-body-clip">
+          <div className="tip-inner">
+            <span aria-hidden="true" />
+            <div className="tip-content">
+              {stepCount > 0 && (
+                <>
+                  <div className="detail-label">{S.practiceSteps[lang]}</div>
+                  <div className="steps">
+                    {tip.steps.map((step, i) => (
+                      <button key={i} className={`step${stepsDone[i] ? ' done' : ''}`} onClick={() => toggleStep(i)}>
+                        <span className="step-check">
+                          <svg viewBox="0 0 12 12" fill="none">
+                            <path d="M 2 6 L 5 9 L 10 3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </span>
+                        <span className="step-text">{step[lang]}</span>
+                      </button>
+                    ))}
+                  </div>
+                </>
               )}
-              {tip.demo && (
-                <span className="tip-chip try">{S.tryItLive[lang]}</span>
-              )}
+
+              {tip.demo?.kind === 'before_after' && <Sandbox demo={tip.demo} lang={lang} />}
+              {tip.demo?.kind === 'reveal' && <Reveal demo={tip.demo} lang={lang} />}
+              {tip.demo?.kind === 'code' && <Reveal demo={tip.demo} lang={lang} isCode />}
+              {tip.demo?.kind === 'choice' && <Choice demo={tip.demo} lang={lang} />}
+
+              <div className="status-row">
+                <span className="status-label">{S.status[lang]}</span>
+                <button
+                  className={`status-btn${status === 'want_to_learn' ? ' active want' : ''}`}
+                  onClick={() => setStatus('want_to_learn')}
+                >
+                  <span className="dot" /> {S.wantToLearn[lang]}
+                </button>
+                <button
+                  className={`status-btn${status === 'mastered' ? ' active mastered' : ''}`}
+                  onClick={() => setStatus('mastered')}
+                >
+                  <span className="dot" /> {S.mastered[lang]}
+                </button>
+              </div>
             </div>
           </div>
-          <button className="tip-open" onClick={() => setOpen(o => !o)}>
-            {open ? S.collapse[lang] : S.expand[lang]}
-          </button>
         </div>
-
-        {open && (
-          <div className="tip-detail">
-            {stepCount > 0 && (
-              <>
-                <h4>{S.practiceSteps[lang]}</h4>
-                <div className="steps">
-                  {tip.steps.map((step, i) => (
-                    <div
-                      key={i}
-                      className={`step${stepsDone[i] ? ' done' : ''}`}
-                      onClick={() => toggleStep(i)}
-                    >
-                      <div className="step-check">
-                        <svg width="12" height="12" viewBox="0 0 12 12">
-                          <path d="M 2 6 L 5 9 L 10 3" stroke="var(--paper)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </div>
-                      <div className="step-text">{step[lang]}</div>
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
-
-            {tip.demo?.kind === 'before_after' && (
-              <Sandbox demo={tip.demo} lang={lang} accentColor={levelColor} />
-            )}
-            {tip.demo?.kind === 'reveal' && (
-              <Reveal demo={tip.demo} lang={lang} />
-            )}
-            {tip.demo?.kind === 'code' && (
-              <Reveal demo={tip.demo} lang={lang} isCode />
-            )}
-            {tip.demo?.kind === 'choice' && (
-              <Choice demo={tip.demo} lang={lang} />
-            )}
-
-            <div className="status-row">
-              <span className="label">{S.status[lang]}</span>
-              <button
-                className={`status-btn${status === 'want_to_learn' ? ' active want' : ''}`}
-                onClick={() => setStatus('want_to_learn')}
-              >
-                <span className="dot" style={{ background: 'var(--coral)' }} /> {S.wantToLearn[lang]}
-              </button>
-              <button
-                className={`status-btn${status === 'mastered' ? ' active mastered' : ''}`}
-                onClick={() => setStatus('mastered')}
-              >
-                <span className="dot" style={{ background: levelColor }} /> {S.mastered[lang]}
-              </button>
-            </div>
-          </div>
-        )}
       </div>
-    </div>
+    </article>
   );
 }

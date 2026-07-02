@@ -12,7 +12,7 @@ En interaktiv webbguide som hjälper och lär användaren att använda AI (i syn
 
 **AI-koppling:** Nuvarande app är en **statisk, kurerad guide** — inga live-AI-anrop. (Den tidigare hybrid-idén med simulerade respektive riktiga Claude-svar hörde till spelkonceptet och är vilande.)
 
-**Designstatus:** Den visuella designen omarbetas separat via **Claude.Design**. Undvik större stil-/layoutändringar i denna kodbas utan avstämning, för att inte krocka med det arbetet.
+**Designstatus:** Sidan gjordes om från grunden i juli 2026 (i denna kodbas — den tidigare Claude.Design-processen är överspelad). Designsystemet: Fraunces (variabel display-serif, self-hostad i `public/fonts/`), Inter och JetBrains Mono; varm "porslin"-ljus och "espresso"-mörk canvas; ett sexfärgs spektrum-motiv (salvia → guld → korall → rost → vin → bläck) som återkommer i trappan på startsidan, kantlinjen överst, progressringar och nivåaccenter. Allt definieras i `src/index.css` (design tokens under `:root` / `[data-theme="dark"]`). Tailwind är borttaget.
 
 ## Nivåramverk
 
@@ -107,33 +107,28 @@ Avgörande skillnad från nivå 2: nivå 2 *reagerar* på output, nivå 3 *desig
 
 ## Appens struktur
 
-**Stack:** React 18 + Vite + Tailwind CSS, React Router, localStorage för progress.
+**Stack:** React 18 + Vite. Ingen router — vyn styrs av state i `App.jsx` och sparas i localStorage (`cg.view`). Ingen Tailwind — all stil ligger i `src/index.css` (design tokens + komponentklasser). Fonter self-hostas i `public/fonts/` och preloadas i `index.html`.
 
 **Vyer (`src/pages/`):**
-- `Home.jsx` — landningssida: rubrik, övergripande framstegsindikator (must-knows mastered) och rutnät av nivåkort.
-- `Level.jsx` — en enskild nivå: header med framstegsstapel, sektionerna "Must Know" och "Nice to Have" som listar `TipCard`, samt navigering till nästa nivå.
-- `MyPages.jsx` — personlig dashboard: total progress i procent, nivåvis nedbrytning, "To Master" (kvarvarande must-knows) och "Want to Learn" (bokmärkta tips).
+- `Home.jsx` — startsida: hero med trapp-visualisering (sex nivåer + Clawd-maskoten), rullande marquee med nivåtitlarna, nivåindex med framstegsprickar, tre principkort och CTA-band med spektrum-ram.
+- `LevelView.jsx` — en nivå: hero med vattenstämpel-numeral, mental modell-citat och progressstapel; "Must know" som expanderbara rader; "Nice to have" som kortgrid; övergångscitat och föregående/nästa-navigering.
+- `Journey.jsx` — dashboard: animerad progressring med gradient, nivåstaplar, "To master" och "Bookmarked to learn".
 
-**Innehållsmodell (`src/data/`):**
-- `level1.js`–`level6.js` exporterar var sitt nivåobjekt: `{ id, title, tagline, description, color, hex, tips[] }`.
-- Varje tip: `{ id, type: 'must_know' | 'nice_to_have', title, summary, steps?: string[], example?, source? }`.
-- `example` kan vara `{ type: 'before_after', ... }`, `{ type: 'reveal', question, answer }` eller `{ type: 'slider', ... }`.
-- `sources.js` — källor för attributions-chips (Karpathy, Cherny, Anthropic).
-- `index.js` — samlar nivåerna, exporterar `levels` och `getLevel(id)`.
+**Innehållsmodell (`src/data/levels.js`):** en fil med allt kurerat innehåll, tvåspråkigt via `L(en, sv)`-hjälparen. Varje nivå: `{ id, roman, color, colorSoft, colorDeep, title, model, tagline, description, transition, tips[] }`. Varje tip: `{ id, type: 'must_know' | 'nice_to_have', title, summary, steps?, demo }` där `demo.kind` är `before_after | reveal | code | choice`. UI-strängar i `STR`. Valideras med `node scripts/validate-levels.mjs`. Obs: nivåernas `colorDeep`-hex i datan är ljus-tema-orienterade — vyerna använder istället CSS-variablerna `--l{id}-deep` som har mörk-tema-varianter.
 
-**Komponenter (`src/components/`):** `Navbar`, `LevelCard`, `TipCard`, `ProgressBar`, `ExampleViewer`, samt interaktiva exempel i `examples/` (`BeforeAfter`, `Reveal`, `Slider`).
+**Komponenter (`src/components/`):** `Gawd` (pixelmaskoten Clawd), `Rail` (nivåväxlare på nivåsidor), `TipMustKnow`, `TipNice`, `Sandbox` (före/efter-demo), `Choice` (quiz), `Reveal`. Hooks: `useProgress` (progress i localStorage) och `useInView` (scroll-reveals).
 
-**Progress (`src/hooks/useProgress.js`):** localStorage-nyckel `claude-guide-progress`. Status per tip: `none | want_to_learn | mastered`. Steg bockas av individuellt; när alla steg är avklarade sätts tipet automatiskt till `mastered`.
+**Progress (`src/hooks/useProgress.js`):** localStorage-nyckel `cg.progress` (tema `cg.theme`, språk `cg.lang`, vy `cg.view`). Status per tip: `none | want_to_learn | mastered`. Steg bockas av individuellt; när alla steg är avklarade sätts tipet automatiskt till `mastered`.
 
 ## Var vi slutade
 
-Projektet har pivoterat från spel till interaktiv webbguide. Nivåramverket och den kurerade tips-strukturen (nivå 1–6, med "Must Know"/"Nice to Have", steg, exempel och källor) är på plats och deployad. Den visuella designen omarbetas parallellt via Claude.Design.
+Projektet har pivoterat från spel till interaktiv webbguide. Nivåramverket och den kurerade tips-strukturen (nivå 1–6, med "Must Know"/"Nice to Have", steg och interaktiva demos) är på plats. Juli 2026: hela sidan omdesignad från grunden (ny typografi, spektrum-identitet, scroll-animationer, omgjorda start-/nivå-/journey-vyer); död kod från spel-eran samt Tailwind borttagen. Användarnas sparade progress är bakåtkompatibel (samma localStorage-nycklar).
 
 ## Öppna frågor
 
 - Plattform: webb (klart), mobil?
 - Backend + autentisering (nästa steg) — kandidat: Supabase
-- Fler tips per nivå, fler interaktionstyper (utöver before/after, reveal, slider)
+- Fler tips per nivå, fler interaktionstyper (utöver before/after, reveal, code, choice)
 - Eventuell live-AI-integration i guiden (öva mot riktig Claude) — i så fall återupplivas hybrid-tanken
 - Monetisering?
 
@@ -141,5 +136,5 @@ Projektet har pivoterat från spel till interaktiv webbguide. Nivåramverket och
 
 - **Production:** https://claudegame-pi.vercel.app
 - **GitHub:** https://github.com/jockemedw/claudegame
-- **Stack:** React + Vite + Tailwind CSS, localStorage för progress
+- **Stack:** React + Vite, localStorage för progress
 - **Vercel project:** joakimweimar-2195s-projects/claudegame

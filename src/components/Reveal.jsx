@@ -5,10 +5,10 @@ export default function Reveal({ demo, lang, isCode = false }) {
   const [open, setOpen] = useState(false);
   const S = STR;
   return (
-    <div className={`reveal${open ? ' open' : ''}`}>
+    <div className="reveal">
       <div className="reveal-q">{demo.q?.[lang] || (lang === 'sv' ? 'Förklaring' : 'Explanation')}</div>
       <button className="reveal-btn" onClick={() => setOpen(o => !o)}>
-        {open ? S.hideAnswer[lang] : S.showAnswer[lang]}
+        {open ? S.hideAnswer[lang] : S.showAnswer[lang]} {open ? '↑' : '↓'}
       </button>
       {open && (
         isCode
